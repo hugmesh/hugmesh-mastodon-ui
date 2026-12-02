@@ -78,6 +78,31 @@ describe('TootCardComponent', () => {
     component = fixture.componentInstance;
   });
 
+  it('keeps the action row inside a 320px phone: it wraps instead of pushing the last control off the screen', () => {
+    component.status = makeStatus();
+    const host: HTMLElement = fixture.nativeElement;
+    // the narrowest phone: the card's own 1rem padding leaves ~288px, and the row holds six controls
+    host.style.display = 'block';
+    host.style.width = '320px';
+    document.body.appendChild(host);
+    try {
+      fixture.detectChanges();
+      const row = host.querySelector<HTMLElement>('.toot-actions')!;
+      expect(getComputedStyle(row).flexWrap).withContext('the row may wrap').toBe('wrap');
+      const rowBox = row.getBoundingClientRect();
+      const controls = Array.from(row.querySelectorAll<HTMLElement>('button, a, hug-mastodon-role-actions'));
+      expect(controls.length).withContext('controls in the row').toBeGreaterThanOrEqual(5);
+      for (const c of controls) {
+        const b = c.getBoundingClientRect();
+        expect(b.right).withContext(`${c.tagName.toLowerCase()} stays inside the row`).toBeLessThanOrEqual(rowBox.right + 1);
+        expect(b.right).withContext(`${c.tagName.toLowerCase()} stays inside a 320px screen`).toBeLessThanOrEqual(320 + 1);
+      }
+      expect(row.scrollWidth).withContext('the row has nothing hidden to the right').toBeLessThanOrEqual(row.clientWidth + 1);
+    } finally {
+      host.remove();
+    }
+  });
+
   it('renders the toot content and author in the DOM', () => {
     component.status = makeStatus();
     fixture.detectChanges();
