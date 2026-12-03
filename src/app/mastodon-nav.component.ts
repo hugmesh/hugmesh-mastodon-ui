@@ -20,7 +20,7 @@ export interface MastodonNavItem { path: string; label: string; }
       <ul>
         @for (item of items; track item.path) {
           <li>
-            <a [routerLink]="[item.path]" [relativeTo]="mount" routerLinkActive="is-active"
+            <a [routerLink]="[item.path]" [relativeTo]="mount" routerLinkActive="is-active" ariaCurrentWhenActive="page"
                [routerLinkActiveOptions]="{ exact: true }" [attr.data-testid]="'mnav-' + item.path">{{ item.label }}</a>
           </li>
         }
