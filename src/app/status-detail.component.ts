@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, signal, inject } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 
 import { ActivatedRoute } from '@angular/router';
 import { MastodonService, Status, Context } from './mastodon.service';
@@ -21,34 +21,6 @@ export class StatusDetailComponent implements OnInit {
   readonly focused = signal<Status | null>(null);
   readonly context = signal<Context>({ ancestors: [], descendants: [] });
   readonly loading = signal(false);
-
-  /** id -> status for everything on screen, to resolve who each reply answers. */
-  private readonly byId = computed(() => {
-    const m = new Map<string, Status>();
-    const f = this.focused();
-    if (f) m.set(f.id, f);
-    for (const x of [...this.context().ancestors, ...this.context().descendants]) m.set(x.id, x);
-    return m;
-  });
-
-  /** The @acct a status answers, from the parent shown in this thread. */
-  parentAcct(s: Status): string {
-    const parent = s.in_reply_to_id ? this.byId().get(s.in_reply_to_id) : undefined;
-    return (parent?.reblog ?? parent)?.account.acct ?? '';
-  }
-
-  /** Nesting depth of a reply below the focused post (1 = direct reply), capped for layout. */
-  depth(s: Status): number {
-    const focusedId = this.focused()?.id;
-    let d = 0;
-    let cur: Status | undefined = s;
-    while (cur?.in_reply_to_id && cur.id !== focusedId && d < 12) {
-      d++;
-      if (cur.in_reply_to_id === focusedId) break;
-      cur = this.byId().get(cur.in_reply_to_id);
-    }
-    return Math.min(d, 6);
-  }
 
   /** The id of the focused status (from the `:id` route param). */
   private statusId = '';
