@@ -1,4 +1,5 @@
 <section class="notifications-column" data-testid="notifications-column" aria-labelledby="notifications-heading">
+  @if (!embedded) { <hug-mastodon-nav></hug-mastodon-nav> }
   <header class="column-head">
     <h2 id="notifications-heading">Notifications</h2>
     @if (!denied()) {

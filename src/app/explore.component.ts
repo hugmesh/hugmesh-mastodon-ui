@@ -1,3 +1,4 @@
+import { MastodonNavComponent } from './mastodon-nav.component';
 import { Component, OnInit, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -12,7 +13,7 @@ type ExploreTab = 'posts' | 'tags' | 'links';
 @Component({
   selector: 'hug-mastodon-explore',
   standalone: true,
-  imports: [CommonModule, RouterLink, TootCardComponent],
+  imports: [MastodonNavComponent, CommonModule, RouterLink, TootCardComponent],
   templateUrl: './explore.component.html',
   styleUrl: './explore.component.scss',
 })

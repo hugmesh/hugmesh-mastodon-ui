@@ -1,3 +1,4 @@
+import { MastodonNavComponent } from './mastodon-nav.component';
 import { Component, OnInit, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MastodonService, Conversation } from './mastodon.service';
@@ -12,7 +13,7 @@ import { VnChatViewComponent } from './vn/vn-chat-view.component';
 @Component({
   selector: 'hug-mastodon-conversations-column',
   standalone: true,
-  imports: [CommonModule, TootCardComponent, ComposeBoxComponent, VnChatViewComponent],
+  imports: [MastodonNavComponent, CommonModule, TootCardComponent, ComposeBoxComponent, VnChatViewComponent],
   templateUrl: './conversations-column.component.html',
   styleUrl: './conversations-column.component.scss',
 })
