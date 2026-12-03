@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { MastodonService, Status, Poll, Account } from './mastodon.service';
 import { PollComponent } from './poll.component';
 import { RoleActionsMenuComponent } from './role-actions-menu.component';
+import { StatusMenuComponent } from './status-menu.component';
 import { accessibleName } from './accessible-name';
 import { sanitizeContentHtml } from './html-sanitize';
 import { mountRoute } from './mount-route';
@@ -14,7 +15,7 @@ import { mountRoute } from './mount-route';
 @Component({
   selector: 'hug-mastodon-toot-card',
   standalone: true,
-  imports: [CommonModule, RouterLink, PollComponent, RoleActionsMenuComponent],
+  imports: [CommonModule, RouterLink, PollComponent, RoleActionsMenuComponent, StatusMenuComponent],
   templateUrl: './toot-card.component.html',
   styleUrl: './toot-card.component.scss',
 })
@@ -33,6 +34,22 @@ export class TootCardComponent {
 
   @Output() readonly reply = new EventEmitter<Status>();
   @Output() readonly changed = new EventEmitter<Status>();
+  @Output() readonly deleted = new EventEmitter<string>();
+  /** Set by the thread view: the @acct of the post this one answers (else derived from mentions). */
+  @Input() replyingTo = '';
+  readonly removed = signal(false);
+
+  /** "Replying to @acct": the explicit parent, else the mention matching in_reply_to_account_id. */
+  replyTarget(s: Status): string {
+    if (!s.in_reply_to_id) return '';
+    if (this.replyingTo) return this.replyingTo;
+    return s.mentions.find((m) => m.id === s.in_reply_to_account_id)?.acct ?? '';
+  }
+
+  onDeleted(id: string): void {
+    this.removed.set(true);
+    this.deleted.emit(id);
+  }
   @Output() readonly hashtagClick = new EventEmitter<string>();
 
   readonly cwOpen = signal(false);

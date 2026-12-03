@@ -1,0 +1,43 @@
+<div class="status-menu">
+  <button type="button" class="status-menu-trigger" data-testid="status-menu-trigger"
+          aria-haspopup="true" [attr.aria-expanded]="open()" [attr.aria-controls]="panelId" (click)="toggle()">
+    <span aria-hidden="true">⋯</span><span class="sr">More actions for this post</span>
+  </button>
+  @if (open()) {
+    <div class="status-menu-panel" [attr.id]="panelId" role="group" aria-label="Post actions" data-testid="status-menu-panel">
+      <button type="button" data-testid="status-copy-link" (click)="copyLink()">Copy link</button>
+      @if (mine()) {
+        <button type="button" data-testid="status-pin" [attr.aria-pressed]="!!status.pinned" [disabled]="busy()" (click)="togglePin()">
+          {{ status.pinned ? 'Unpin from profile' : 'Pin to profile' }}
+        </button>
+        <button type="button" data-testid="status-mute-convo" [attr.aria-pressed]="!!status.muted" [disabled]="busy()" (click)="toggleMuteConversation()">
+          {{ status.muted ? 'Unmute conversation' : 'Mute conversation' }}
+        </button>
+        @if (!confirmingDelete()) {
+          <button type="button" class="danger" data-testid="status-delete" [disabled]="busy()" (click)="deletePost()">Delete post</button>
+        } @else {
+          <span role="group" aria-label="Confirm deleting this post">
+            <span class="muted">Delete this post for good?</span>
+            <button type="button" class="danger" data-testid="status-delete-confirm" [disabled]="busy()" (click)="deletePost()">Yes, delete</button>
+            <button type="button" data-testid="status-delete-cancel" (click)="confirmingDelete.set(false)">Cancel</button>
+          </span>
+        }
+      } @else {
+        @if (!reporting()) {
+          <button type="button" data-testid="status-report" (click)="startReport()">Report post</button>
+        } @else {
+          <div class="report-form">
+            <label [attr.for]="panelId + '-note'">Why are you reporting this? (optional)</label>
+            <textarea [attr.id]="panelId + '-note'" rows="2" maxlength="1000" data-testid="status-report-note"
+                      [ngModel]="note()" (ngModelChange)="note.set($event)"></textarea>
+            <button type="button" data-testid="status-report-send" [disabled]="busy()" (click)="sendReport()">Send report</button>
+            <button type="button" data-testid="status-report-cancel" (click)="reporting.set(false)">Cancel</button>
+          </div>
+        }
+      }
+      @if (outcome(); as o) {
+        <p [class.error]="o.kind === 'alert'" [attr.role]="o.kind === 'alert' ? 'alert' : 'status'" data-testid="status-menu-outcome">{{ o.text }}</p>
+      }
+    </div>
+  }
+</div>

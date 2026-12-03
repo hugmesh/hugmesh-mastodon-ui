@@ -595,6 +595,14 @@ export class MastodonService {
 
   // ----- account / session ------------------------------------------------
 
+  private mePromise: Promise<Account | null> | null = null;
+
+  /** Who am I: verifyCredentials once, cached (used to tell my posts from others'). */
+  currentAccount(): Promise<Account | null> {
+    this.mePromise ??= this.verifyCredentials().catch(() => null);
+    return this.mePromise;
+  }
+
   async verifyCredentials(): Promise<Account | null> {
     const r = await fetch(`${this.baseUrl}/api/v1/accounts/verify_credentials`, {
       headers: this.headers(),
@@ -706,6 +714,50 @@ export class MastodonService {
 
   async unbookmark(id: string): Promise<Status> {
     return this.postJson<Status>(`/api/v1/statuses/${encodeURIComponent(id)}/unbookmark`);
+  }
+
+  /** DELETE helper for status-level actions (returns the parsed body, if any). */
+  private async deleteJson<T>(path: string): Promise<T | undefined> {
+    const r = await fetch(`${this.baseUrl}${path}`, {
+      method: 'DELETE',
+      headers: this.headers(),
+      credentials: this.bffCredentials,
+    });
+    if (!r.ok) throw new Error(`DELETE ${path} failed: ${r.status}`);
+    const text = await r.text();
+    return (text ? JSON.parse(text) : undefined) as T | undefined;
+  }
+
+  /** Delete one of your own posts (or, for a moderator, any post). */
+  async deleteStatus(id: string): Promise<void> {
+    await this.deleteJson(`/api/v1/statuses/${encodeURIComponent(id)}`);
+  }
+
+  async pinStatus(id: string): Promise<Status> {
+    return this.postJson<Status>(`/api/v1/statuses/${encodeURIComponent(id)}/pin`);
+  }
+
+  async unpinStatus(id: string): Promise<Status> {
+    return this.postJson<Status>(`/api/v1/statuses/${encodeURIComponent(id)}/unpin`);
+  }
+
+  /** Stop notifications from a conversation you are part of. */
+  async muteConversation(id: string): Promise<Status> {
+    return this.postJson<Status>(`/api/v1/statuses/${encodeURIComponent(id)}/mute`);
+  }
+
+  async unmuteConversation(id: string): Promise<Status> {
+    return this.postJson<Status>(`/api/v1/statuses/${encodeURIComponent(id)}/unmute`);
+  }
+
+  /** Report a post to the server's moderators (Mastodon and Akkoma both take this). */
+  async reportStatus(accountId: string, statusId: string, comment: string, forward = false): Promise<void> {
+    await this.postJson('/api/v1/reports', {
+      account_id: accountId,
+      status_ids: [statusId],
+      comment,
+      forward,
+    });
   }
 
   async voteOnPoll(pollId: string, choices: number[]): Promise<Poll> {

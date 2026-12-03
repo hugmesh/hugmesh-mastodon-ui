@@ -1,0 +1,14 @@
+.status-menu { position: relative; display: inline-block; }
+.status-menu-trigger { cursor: pointer; background: none; border: 1px solid transparent; border-radius: 12px; padding: 0 8px; font-size: 16px; color: inherit; }
+.status-menu-trigger:hover, .status-menu-trigger:focus-visible { border-color: currentColor; }
+.status-menu-panel {
+  position: absolute; right: 0; z-index: 5; min-width: 15rem; display: grid; gap: 0.35rem; padding: 0.6rem;
+  background: var(--hugm-surface, #1f2430); color: inherit; border: 1px solid rgba(255,255,255,.25); border-radius: 8px;
+  button { text-align: left; cursor: pointer; font: inherit; padding: 0.3rem 0.5rem; }
+  .danger { color: #ff8a8a; }
+  textarea { font: inherit; width: 100%; }
+  .muted { opacity: .8; }
+  .error { color: #ff8a8a; }
+  p { margin: 0; font-size: 12px; }
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
