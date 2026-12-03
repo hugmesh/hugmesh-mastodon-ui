@@ -1,6 +1,12 @@
 import { ComponentFixture, TestBed, discardPeriodicTasks, fakeAsync, tick } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Component } from '@angular/core';
+import { MastodonNavComponent } from './mastodon-nav.component';
+
+/** The section nav needs a real router (it has its own spec); these specs use a bare Router spy. */
+@Component({ selector: 'hug-mastodon-nav', standalone: true, template: '' })
+class StubNavComponent {}
 import { MastodonTimelineComponent } from './mastodon-timeline.component';
 import { MastodonService, Status } from './mastodon.service';
 import { MastodonStreamService, StreamStatus } from './mastodon-stream.service';
@@ -67,7 +73,9 @@ describe('MastodonTimelineComponent', () => {
         { provide: ActivatedRoute, useValue: route },
         { provide: Router, useValue: router },
       ],
-    }).compileComponents();
+    })
+      .overrideComponent(MastodonTimelineComponent, { remove: { imports: [MastodonNavComponent] }, add: { imports: [StubNavComponent] } })
+      .compileComponents();
 
     fixture = TestBed.createComponent(MastodonTimelineComponent);
     component = fixture.componentInstance;
@@ -257,7 +265,9 @@ describe('MastodonTimelineComponent (no Mastodon access, HTTP 403)', () => {
         { provide: ActivatedRoute, useValue: route },
         { provide: Router, useValue: jasmine.createSpyObj<Router>('Router', ['navigate']) },
       ],
-    }).compileComponents();
+    })
+      .overrideComponent(MastodonTimelineComponent, { remove: { imports: [MastodonNavComponent] }, add: { imports: [StubNavComponent] } })
+      .compileComponents();
   });
 
   function create(source: 'home' | 'community' = 'home'): ComponentFixture<MastodonTimelineComponent> {

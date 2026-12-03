@@ -1,3 +1,4 @@
+import { MastodonNavComponent } from './mastodon-nav.component';
 import { Component, signal, inject } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
@@ -14,7 +15,7 @@ type SearchType = 'all' | 'accounts' | 'hashtags' | 'statuses';
 @Component({
   selector: 'hug-mastodon-search',
   standalone: true,
-  imports: [FormsModule, RouterLink, TootCardComponent],
+  imports: [MastodonNavComponent, FormsModule, RouterLink, TootCardComponent],
   templateUrl: './search.component.html',
   styleUrl: './search.component.scss',
 })

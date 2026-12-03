@@ -1,4 +1,5 @@
-import { Component, NgZone, OnDestroy, OnInit, signal, inject } from '@angular/core';
+import { MastodonNavComponent } from './mastodon-nav.component';
+import { Input, Component, NgZone, OnDestroy, OnInit, signal, inject } from '@angular/core';
 
 import { RouterLink } from '@angular/router';
 import { MastodonService, Notification, Account } from './mastodon.service';
@@ -18,11 +19,14 @@ interface FilterChip {
 @Component({
   selector: 'hug-mastodon-notifications-column',
   standalone: true,
-  imports: [RouterLink, TootCardComponent, AccessDeniedComponent],
+  imports: [MastodonNavComponent, RouterLink, TootCardComponent, AccessDeniedComponent],
   templateUrl: './notifications-column.component.html',
   styleUrl: './notifications-column.component.scss',
 })
 export class NotificationsColumnComponent implements OnInit, OnDestroy {
+  /** True when shown as the timeline's companion column (the page already carries the section nav). */
+  @Input() embedded = false;
+
   /** Background refresh cadence. Deliberately the same 30s as
    *  {@link MastodonTimelineComponent}'s degraded poll, so the two columns that
    *  sit side by side on a wide viewport tick together instead of interleaving

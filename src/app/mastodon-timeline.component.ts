@@ -1,3 +1,4 @@
+import { MastodonNavComponent } from './mastodon-nav.component';
 import {
   AfterViewInit,
   Component,
@@ -48,7 +49,7 @@ export type TimelineSource =
 @Component({
   selector: 'hug-mastodon-timeline',
   standalone: true,
-  imports: [TootCardComponent, ComposeBoxComponent, AppearancePanelComponent, ClientConnectBannerComponent,
+  imports: [MastodonNavComponent, TootCardComponent, ComposeBoxComponent, AppearancePanelComponent, ClientConnectBannerComponent,
     NotificationsColumnComponent, AccessDeniedComponent],
   templateUrl: './mastodon-timeline.component.html',
   styleUrl: './mastodon-timeline.component.scss',

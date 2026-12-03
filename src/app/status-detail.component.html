@@ -8,6 +8,7 @@
       @for (a of context().ancestors; track trackId($index, a)) {
         <hug-mastodon-toot-card
           [status]="a"
+          [replyingTo]="parentAcct(a)"
         ></hug-mastodon-toot-card>
       }
     </div>
@@ -39,9 +40,12 @@
   @if (context().descendants.length) {
     <div class="descendants" data-testid="status-descendants" aria-label="Replies">
       @for (d of context().descendants; track trackId($index, d)) {
-        <hug-mastodon-toot-card
-          [status]="d"
-        ></hug-mastodon-toot-card>
+        <div class="reply-node" data-testid="status-reply-node" [attr.data-depth]="depth(d)" [style.margin-left.rem]="(depth(d) - 1) * 1.25">
+          <hug-mastodon-toot-card
+            [status]="d"
+            [replyingTo]="parentAcct(d)"
+          ></hug-mastodon-toot-card>
+        </div>
       }
     </div>
   }
