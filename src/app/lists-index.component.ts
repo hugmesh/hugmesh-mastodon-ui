@@ -1,4 +1,3 @@
-import { MastodonNavComponent } from './mastodon-nav.component';
 import { Component, OnInit, computed, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -13,7 +12,7 @@ import { mountRoute } from './mount-route';
 @Component({
   selector: 'hug-mastodon-lists-index',
   standalone: true,
-  imports: [MastodonNavComponent, CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './lists-index.component.html',
   styleUrl: './lists-index.component.scss',
 })

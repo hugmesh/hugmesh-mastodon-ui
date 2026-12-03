@@ -1,5 +1,4 @@
 @if (display(); as s) {
-  @if (!removed()) {
   <article class="toot-card" data-testid="toot-card" [class.focused]="focused">
     @if (isBoost()) {
       <div class="boost-header">
@@ -25,12 +24,6 @@
       </div>
       <time class="toot-time" [attr.datetime]="s.created_at">{{ relative(s.created_at) }}</time>
     </header>
-    @if (s.in_reply_to_id) {
-      <p class="toot-replying" data-testid="toot-replying-to">
-        <span aria-hidden="true">↩</span> Replying to
-        @if (replyTarget(s); as t) { <a [routerLink]="['account', t]" [relativeTo]="mount">&#64;{{ t }}</a> } @else { <span>a post</span> }
-      </p>
-    }
     <!-- The toggle renders for a spoiler OR for sensitive-flagged media without
          one: [class.sensitive] blurs sensitive media until cwOpen(), so a
          sensitive-only status (no spoiler text) previously had NO reveal
@@ -156,7 +149,6 @@
         <span aria-hidden="true">🔖</span>
       </button>
       <a class="act act-open" [routerLink]="['status', s.id]" [relativeTo]="mount">Open</a>
-      <hug-mastodon-status-menu [status]="s" (deleted)="onDeleted($event)" (changed)="changed.emit($event)"></hug-mastodon-status-menu>
       <hug-mastodon-role-actions
         class="act act-role-menu"
         [acct]="s.account.acct"
@@ -179,5 +171,4 @@
       Boost, Favourite and Bookmark toggle — press again to undo.
     </p>
   </article>
-  }
 }

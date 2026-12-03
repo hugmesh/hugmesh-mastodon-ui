@@ -67,9 +67,7 @@ describe('TootCardComponent', () => {
       'unreblog',
       'bookmark',
       'unbookmark',
-      'currentAccount',
     ]);
-    mastodon.currentAccount.and.resolveTo(null);
 
     await TestBed.configureTestingModule({
       imports: [TootCardComponent],
@@ -443,42 +441,6 @@ describe('TootCardComponent', () => {
         .querySelector('[data-testid="toot-actions-help"]')!
         .getAttribute('id');
       expect(idA).not.toBe(idB);
-    });
-  });
-
-  describe('reply context', () => {
-    it('shows no reply line on a top-level post', () => {
-      component.status = makeStatus();
-      fixture.detectChanges();
-      expect(fixture.nativeElement.querySelector('[data-testid="toot-replying-to"]')).toBeNull();
-    });
-
-    it('names the account being answered, from the mention matching in_reply_to_account_id', () => {
-      component.status = makeStatus({
-        in_reply_to_id: '9',
-        in_reply_to_account_id: 'b2',
-        mentions: [
-          { id: 'zz', username: 'other', url: '', acct: 'other' },
-          { id: 'b2', username: 'bob', url: '', acct: 'bob@remote.example' },
-        ],
-      });
-      fixture.detectChanges();
-      const line = fixture.nativeElement.querySelector('[data-testid="toot-replying-to"]') as HTMLElement;
-      expect(line.textContent).toContain('Replying to');
-      expect(line.textContent).toContain('@bob@remote.example');
-    });
-
-    it('prefers the parent the thread view passes in', () => {
-      component.status = makeStatus({ in_reply_to_id: '9', in_reply_to_account_id: 'b2' });
-      component.replyingTo = 'carol';
-      fixture.detectChanges();
-      expect(fixture.nativeElement.querySelector('[data-testid="toot-replying-to"]').textContent).toContain('@carol');
-    });
-
-    it('falls back to "a post" when the parent account is unknown', () => {
-      component.status = makeStatus({ in_reply_to_id: '9', in_reply_to_account_id: 'b2' });
-      fixture.detectChanges();
-      expect(fixture.nativeElement.querySelector('[data-testid="toot-replying-to"]').textContent).toContain('a post');
     });
   });
 });

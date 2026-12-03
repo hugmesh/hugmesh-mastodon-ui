@@ -1,5 +1,4 @@
 <section class="hug-mastodon mastodon-column" data-testid="mastodon-view" aria-labelledby="timeline-heading">
-  <hug-mastodon-nav></hug-mastodon-nav>
   <!-- CLIENT-CONNECT: first thing in the tab, for users granted the right to
        connect their own Mastodon client. Renders nothing for everyone else, and
        renders a REASON rather than a URL unless the instance has been proven to
@@ -97,6 +96,6 @@
      a notifications stream on a phone. -->
 @if (showCompanion()) {
   <aside class="deck-companion" data-testid="deck-companion" aria-label="Notifications">
-    <hug-mastodon-notifications-column [embedded]="true"></hug-mastodon-notifications-column>
+    <hug-mastodon-notifications-column></hug-mastodon-notifications-column>
   </aside>
 }
