@@ -224,32 +224,30 @@
       <span aria-hidden="true">🛡️</span> AI-cloak: {{ cloakLabel() }}
     </button>
 
-    <!-- LOCAL-ONLY indicator. DISABLED + helptext in BOTH states (aria-disabled,
-         NOT native disabled, so a screen reader still lands on it and reads the
-         WHY-helptext instead of skipping a greyed-out control).
-
+    <!-- LOCAL-ONLY switch.
          · domain-locked  → ENFORCED ON: an admin/mod has domain-locked this
            account (session `MASTODON_DOMAINLOCKED`), so the homeserver's
-           force-local MRF forces every post local-only. The user can't toggle it
-           OFF — it is a restriction — so it stays aria-disabled, aria-pressed
-           true, with helptext explaining the lock. Local posting stays usable.
-         · NOT locked     → still UNWIRED: there is no per-post local-only flag in
-           the standard Mastodon visibility enum, and no BFF endpoint accepts a
-           per-post local-only intent. Honest "not available yet" copy, unchanged. -->
+           force-local MRF forces every post local-only. It is a restriction the
+           user cannot lift, so the button stays aria-disabled + pressed, with the
+           lock explanation. (aria-disabled, not native disabled, so a screen
+           reader still lands on it and reads the why-helptext.)
+         · NOT locked     → a working per-post switch: it selects Akkoma's `local`
+           visibility, so the post stays on this server and is never federated. -->
     <button
       type="button"
       class="local-only-toggle"
       [class.enforced]="domainLocked()"
       data-testid="compose-local-only-toggle"
       [id]="ids.localOnly"
-      aria-disabled="true"
-      [attr.aria-pressed]="domainLocked() ? 'true' : 'false'"
+      [attr.aria-disabled]="domainLocked() ? 'true' : null"
+      [attr.aria-pressed]="localOnly() ? 'true' : 'false'"
       [attr.aria-describedby]="ids.localOnlyHelp"
       [attr.aria-label]="
         domainLocked()
           ? 'Local-only enforced — this account is domain-locked and cannot federate posts'
           : 'Local-only (don\'t federate this post)'
       "
+      (click)="toggleLocalOnly()"
     >
       <span aria-hidden="true">🏠</span> Local-only{{ domainLocked() ? ' (enforced)' : '' }}
     </button>
@@ -258,16 +256,19 @@
       class="field-help"
       data-testid="compose-local-only-help"
     >
-      <ng-container *ngIf="domainLocked(); else localOnlyUnavailable">
+      <ng-container *ngIf="domainLocked(); else localOnlyAvailable">
         Your account is domain-locked, so your posts stay on this server and
         won't federate to other instances. You can still post and reply locally;
         the wider-reach (public and unlisted) options are turned off. Ask an admin
         if you think this is a mistake.
       </ng-container>
-      <ng-template #localOnlyUnavailable>
-        Local-only posting (keeping a post on this server instead of federating it)
-        isn't available yet — this server doesn't support a per-post local-only flag,
-        and the domain-lock setting that would enable it isn't wired through.
+      <ng-template #localOnlyAvailable>
+        <ng-container *ngIf="localOnly(); else localOnlyOff">
+          This post stays on this server and won't be sent to other instances.
+        </ng-container>
+        <ng-template #localOnlyOff>
+          Turn on Local-only to keep a post on this server instead of federating it.
+        </ng-template>
       </ng-template>
     </span>
 
@@ -303,6 +304,7 @@
       <option value="unlisted" [disabled]="isVisibilityLocked('unlisted')">
         Unlisted{{ isVisibilityLocked('unlisted') ? ' — off (domain-locked)' : '' }}
       </option>
+      <option value="local">Local only (this server)</option>
       <option value="private">Followers</option>
       <option value="direct">Direct</option>
     </select>

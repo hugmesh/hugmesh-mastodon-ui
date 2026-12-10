@@ -222,7 +222,7 @@ export interface Status {
   created_at: string;
   edited_at: string | null;
   content: string;
-  visibility: 'public' | 'unlisted' | 'private' | 'direct';
+  visibility: 'public' | 'unlisted' | 'private' | 'direct' | 'local';
   sensitive: boolean;
   spoiler_text: string;
   language: string | null;
@@ -302,7 +302,7 @@ export interface PostStatusParams {
   poll?: { options: string[]; expires_in: number; multiple?: boolean };
   sensitive?: boolean;
   spoiler_text?: string;
-  visibility?: 'public' | 'unlisted' | 'private' | 'direct';
+  visibility?: 'public' | 'unlisted' | 'private' | 'direct' | 'local';
   language?: string;
 }
 
