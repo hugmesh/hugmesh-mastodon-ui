@@ -302,28 +302,6 @@ export class ComposeBoxComponent implements OnDestroy {
     return this.domainLocked() && this.isFederatedVisibility(v) ? this.localSafeVisibility : v;
   }
 
-  /** The reach to restore when the user turns per-post local-only back OFF. */
-  private reachBeforeLocal: NonNullable<PostStatusParams['visibility']> = 'public';
-
-  /** Is this post kept on this server? True when the account is domain-locked
-   *  (the homeserver MRF enforces it) or when the user picked the per-post
-   *  `local` visibility (Akkoma's own scope: never federated, never delivered to
-   *  other instances). */
-  readonly localOnly = computed(() => this.domainLocked() || this.visibility() === 'local');
-
-  /** Per-post local-only switch. A no-op while domain-locked (that is a
-   *  restriction the user cannot lift). Otherwise flips between `local` and the
-   *  reach that was selected before. */
-  toggleLocalOnly(): void {
-    if (this.domainLocked()) return;
-    if (this.chosenVisibility() === 'local') {
-      this.chosenVisibility.set(this.reachBeforeLocal);
-    } else {
-      this.reachBeforeLocal = this.chosenVisibility();
-      this.chosenVisibility.set('local');
-    }
-  }
-
   /** The picker's (ngModelChange) sink — records the RAW user choice; what the
    *  select shows is the derived {@link visibility}. */
   setVisibility(v: NonNullable<PostStatusParams['visibility']>): void {

@@ -649,17 +649,19 @@ describe('ComposeBoxComponent', () => {
     });
   });
 
-  // ── Per-post local-only (NOT domain-locked) ────────────────────────────────
+  // ── Local-only / domain-lock (DISABLED + helptext, intentionally unwired) ──
 
-  it('renders the local-only toggle as a working, focusable control when not domain-locked', () => {
+  it('renders the local-only toggle as aria-disabled (NOT native disabled) so it stays focusable', () => {
     const btn = el().querySelector('[data-testid="compose-local-only-toggle"]')!;
     expect(btn).withContext('local-only control must be present').not.toBeNull();
-    expect(btn.hasAttribute('aria-disabled')).withContext('only a lock disables it').toBeFalse();
+    // aria-disabled, never the native disabled attribute (which removes it from
+    // the tab order and stops a screen reader announcing the why-helptext).
+    expect(btn.getAttribute('aria-disabled')).toBe('true');
+    expect(btn.hasAttribute('disabled')).withContext('must not use native disabled').toBeFalse();
     expect((btn as HTMLButtonElement).disabled).toBeFalse();
-    expect(btn.getAttribute('aria-pressed')).toBe('false');
   });
 
-  it('associates the local-only control with its helptext via aria-describedby', () => {
+  it('associates the local-only control with its why-helptext via aria-describedby', () => {
     const btn = el().querySelector('[data-testid="compose-local-only-toggle"]')!;
     const describedBy = btn.getAttribute('aria-describedby');
     expect(describedBy).toBeTruthy();
@@ -667,41 +669,29 @@ describe('ComposeBoxComponent', () => {
     expect(help).withContext('aria-describedby must resolve to a real element').not.toBeNull();
     expect(help.getAttribute('data-testid')).toBe('compose-local-only-help');
     expect(help.classList).toContain('field-help');
-    expect((help.textContent ?? '').toLowerCase()).toContain('keep a post on this server');
+    // Honest copy: explains it is unavailable, never implies a post stayed local.
+    expect((help.textContent ?? '').toLowerCase()).toContain("isn't available yet");
   });
 
-  it('turning local-only ON posts with visibility "local", and OFF restores the previous reach', async () => {
+  it('does NOT wire the local-only control to any post param (no backend flag exists)', async () => {
     mastodon.postStatus.and.resolveTo(makeStatus());
-    const btn = el().querySelector('[data-testid="compose-local-only-toggle"]') as HTMLButtonElement;
-    btn.click();
+    component.draft = 'hello world';
     fixture.detectChanges();
-    expect(btn.getAttribute('aria-pressed')).toBe('true');
-    expect(component.visibility()).toBe('local');
-    const help = el().querySelector('[data-testid="compose-local-only-help"]')!;
-    expect((help.textContent ?? '').toLowerCase()).toContain('stays on this server');
-    component.draft = 'only for this server';
     await component.submit();
-    expect(mastodon.postStatus.calls.mostRecent().args[0].visibility).toBe('local');
-
-    btn.click();
-    fixture.detectChanges();
-    expect(btn.getAttribute('aria-pressed')).toBe('false');
-    expect(component.visibility()).toBe('public');
+    const [params] = mastodon.postStatus.calls.mostRecent().args;
+    // local_only / local-only must never leak into the submitted params.
+    expect(JSON.stringify(params).toLowerCase()).not.toContain('local_only');
+    expect(JSON.stringify(params).toLowerCase()).not.toContain('local-only');
   });
 
-  it('the visibility picker offers "Local only (this server)" and it selects local', () => {
-    const opts = Array.from(
-      el().querySelectorAll<HTMLOptionElement>('[data-testid="compose-visibility"] option'),
-    );
-    expect(opts.some((o) => o.value === 'local' && !o.disabled)).toBeTrue();
-    component.setVisibility('local');
-    fixture.detectChanges();
-    const toggle = el().querySelector('[data-testid="compose-local-only-toggle"]')!;
-    expect(toggle.getAttribute('aria-pressed')).toBe('true');
-  });
-
-  it('NOT domain-locked: the visibility picker is fully open and carries no lock help', () => {
+  it('NOT domain-locked: local-only stays the honest "not available yet" indicator', () => {
+    // The default beforeEach session is absent → not domain-locked.
     expect(component.domainLocked()).toBeFalse();
+    const btn = el().querySelector('[data-testid="compose-local-only-toggle"]')!;
+    expect(btn.getAttribute('aria-pressed')).toBe('false');
+    const help = el().querySelector('[data-testid="compose-local-only-help"]')!;
+    expect((help.textContent ?? '').toLowerCase()).toContain("isn't available yet");
+    // The visibility picker is fully open — no option disabled.
     const opts = el().querySelectorAll<HTMLOptionElement>('[data-testid="compose-visibility"] option');
     expect(Array.from(opts).some((o) => o.disabled)).toBeFalse();
     expect(el().querySelector('[data-testid="compose-visibility-help"]')).toBeNull();
