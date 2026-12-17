@@ -1,4 +1,3 @@
-import { FitInViewportDirective } from './fit-in-viewport.directive';
 import { Component, ElementRef, Input, ViewChild, ViewContainerRef, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { finalize } from 'rxjs';
@@ -37,7 +36,7 @@ type Outcome = { kind: 'status' | 'alert'; text: string } | null;
 @Component({
   selector: 'hug-mastodon-role-actions',
   standalone: true,
-  imports: [CommonModule, FitInViewportDirective],
+  imports: [CommonModule],
   templateUrl: './role-actions-menu.component.html',
   styleUrl: './role-actions-menu.component.scss',
 })

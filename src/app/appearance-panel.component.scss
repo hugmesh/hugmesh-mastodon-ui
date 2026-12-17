@@ -35,9 +35,6 @@
 .appearance-panel {
   @include m.glass-float;
 
-  // Solid enough that the page behind it does not show through the text (audit 2026-12-11).
-  background: rgba(t.$charcoal, 0.94);
-
   position: absolute;
   inset-inline-end: 0;
   inset-block-start: calc(100% + 0.5rem);
