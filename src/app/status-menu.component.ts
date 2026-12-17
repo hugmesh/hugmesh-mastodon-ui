@@ -1,3 +1,4 @@
+import { FitInViewportDirective } from './fit-in-viewport.directive';
 import { Component, EventEmitter, Input, OnInit, Output, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -14,7 +15,7 @@ type Outcome = { kind: 'status' | 'alert'; text: string } | null;
 @Component({
   selector: 'hug-mastodon-status-menu',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, FitInViewportDirective],
   templateUrl: './status-menu.component.html',
   styleUrl: './status-menu.component.scss',
 })

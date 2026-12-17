@@ -1,3 +1,4 @@
+import { FitInViewportDirective } from './fit-in-viewport.directive';
 import { Component, ElementRef, ViewChild, computed, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SessionService } from './session.service';
@@ -44,7 +45,7 @@ interface Option<T> {
 @Component({
   selector: 'hug-mastodon-appearance-panel',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FitInViewportDirective],
   templateUrl: './appearance-panel.component.html',
   styleUrl: './appearance-panel.component.scss',
 })
