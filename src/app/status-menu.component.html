@@ -4,7 +4,7 @@
     <span aria-hidden="true">⋯</span><span class="sr">More actions for this post</span>
   </button>
   @if (open()) {
-    <div class="status-menu-panel" [attr.id]="panelId" role="group" aria-label="Post actions" data-testid="status-menu-panel">
+    <div class="status-menu-panel" hugFitInViewport [attr.id]="panelId" role="group" aria-label="Post actions" data-testid="status-menu-panel">
       <button type="button" data-testid="status-copy-link" (click)="copyLink()">Copy link</button>
       @if (mine()) {
         <button type="button" data-testid="status-pin" [attr.aria-pressed]="!!status.pinned" [disabled]="busy()" (click)="togglePin()">
