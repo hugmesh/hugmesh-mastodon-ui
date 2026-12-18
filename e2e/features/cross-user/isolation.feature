@@ -19,35 +19,35 @@ Feature: Cross-user isolation — role-tier leaks and cross-tenant reads are den
   So an under-privileged or cross-tenant token can neither see nor mutate beyond its grant
 
   Scenario: a plain user never sees the MOD tier even alongside a live mod
-    Given "user-a" has a seeded session in their own context
-    And "mod-a" has a seeded session in their own context
-    When "user-a" navigates to "/social/mastodon"
-    And "mod-a" navigates to "/social/mastodon"
-    And "user-a" opens the actions menu on the first post
-    And "mod-a" opens the actions menu on the first post
-    Then "user-a" does not see the "tier-mod" tier
-    And "mod-a" sees the "tier-mod" tier
+    Given "e2e-mastodon" has a seeded session in their own context
+    And "e2e-mastodon-mod" has a seeded session in their own context
+    When "e2e-mastodon" navigates to "/social/mastodon"
+    And "e2e-mastodon-mod" navigates to "/social/mastodon"
+    And "e2e-mastodon" opens the actions menu on the first post
+    And "e2e-mastodon-mod" opens the actions menu on the first post
+    Then "e2e-mastodon" does not see the "tier-mod" tier
+    And "e2e-mastodon-mod" sees the "tier-mod" tier
 
   Scenario: a mod never sees the ADMIN tier even alongside a live admin
-    Given "mod-a" has a seeded session in their own context
-    And "admin-a" has a seeded session in their own context
-    When "mod-a" navigates to "/social/mastodon"
-    And "admin-a" navigates to "/social/mastodon"
-    And "mod-a" opens the actions menu on the first post
-    And "admin-a" opens the actions menu on the first post
-    Then "mod-a" does not see the "tier-admin" tier
-    And "admin-a" sees the "tier-admin" tier
+    Given "e2e-mastodon-mod" has a seeded session in their own context
+    And "e2e-mastodon-admin" has a seeded session in their own context
+    When "e2e-mastodon-mod" navigates to "/social/mastodon"
+    And "e2e-mastodon-admin" navigates to "/social/mastodon"
+    And "e2e-mastodon-mod" opens the actions menu on the first post
+    And "e2e-mastodon-admin" opens the actions menu on the first post
+    Then "e2e-mastodon-mod" does not see the "tier-admin" tier
+    And "e2e-mastodon-admin" sees the "tier-admin" tier
 
   Scenario: a plain user is denied the mod-bff moderation queue (403)
-    Given "user-a" has a seeded session in their own context
-    And "mod-a" has a seeded session in their own context
-    When "user-a" GETs "/bff/mod/moderation"
+    Given "e2e-mastodon" has a seeded session in their own context
+    And "e2e-mastodon-mod" has a seeded session in their own context
+    When "e2e-mastodon" GETs "/bff/mod/moderation"
     Then the response status is 403
 
   Scenario: a domain-B user cannot server-wide block via the mod-bff (403)
-    Given "user-a" has a seeded session in their own context
-    And "user-b" has a seeded session in their own context
-    When "user-b" POSTs "/bff/mod/block"
+    Given "e2e-mastodon" has a seeded session in their own context
+    And "e2e-tenant2-mastodon" has a seeded session in their own context
+    When "e2e-tenant2-mastodon" POSTs "/bff/mod/block"
     Then the response status is 403
 
   Scenario: an unauthenticated client is rejected by the mod-bff (401)

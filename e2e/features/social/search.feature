@@ -17,26 +17,26 @@
 Feature: Search — cross-user discovery of accounts and hashtags
 
   Scenario: an account is discoverable by another user via its exact handle
-    Given "user-a" has a seeded session in their own context
-    And "user-c" has a seeded session in their own context
-    When "user-c" navigates to "/social/mastodon/search"
-    And "user-c" searches for the mastodon handle of "user-a"
-    Then "user-c" sees "user-a" in the People search results within 30 seconds
+    Given "e2e-mastodon" has a seeded session in their own context
+    And "e2e-mastodon-2" has a seeded session in their own context
+    When "e2e-mastodon-2" navigates to "/social/mastodon/search"
+    And "e2e-mastodon-2" searches for the mastodon handle of "e2e-mastodon"
+    Then "e2e-mastodon-2" sees "e2e-mastodon" in the People search results within 30 seconds
 
   Scenario: a hashtag used in a real post is discoverable by another user
-    Given "user-a" has a seeded session in their own context
-    And "user-c" has a seeded session in their own context
-    When "user-a" navigates to "/social/mastodon"
-    And "user-a" posts a "public" status tagged "search-tag" with the hashtag "search-tag"
-    Then the "search-tag" status appears in the federated timeline of "user-c" within 90 seconds
-    When "user-c" navigates to "/social/mastodon/search"
-    And "user-c" searches for the "search-tag" hashtag
-    Then "user-c" sees the "search-tag" hashtag in the Hashtags search results within 30 seconds
+    Given "e2e-mastodon" has a seeded session in their own context
+    And "e2e-mastodon-2" has a seeded session in their own context
+    When "e2e-mastodon" navigates to "/social/mastodon"
+    And "e2e-mastodon" posts a "public" status tagged "search-tag" with the hashtag "search-tag"
+    Then the "search-tag" status appears in the federated timeline of "e2e-mastodon-2" within 90 seconds
+    When "e2e-mastodon-2" navigates to "/social/mastodon/search"
+    And "e2e-mastodon-2" searches for the "search-tag" hashtag
+    Then "e2e-mastodon-2" sees the "search-tag" hashtag in the Hashtags search results within 30 seconds
 
   Scenario: the type filter scopes results to just the requested section
-    Given "user-a" has a seeded session in their own context
-    And "user-c" has a seeded session in their own context
-    When "user-a" navigates to "/social/mastodon/search"
-    And "user-a" searches for the mastodon handle of "user-c"
-    And "user-a" selects the "accounts" search type
-    Then "user-a" sees only the "accounts" search section
+    Given "e2e-mastodon" has a seeded session in their own context
+    And "e2e-mastodon-2" has a seeded session in their own context
+    When "e2e-mastodon" navigates to "/social/mastodon/search"
+    And "e2e-mastodon" searches for the mastodon handle of "e2e-mastodon-2"
+    And "e2e-mastodon" selects the "accounts" search type
+    Then "e2e-mastodon" sees only the "accounts" search section

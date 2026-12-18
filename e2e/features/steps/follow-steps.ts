@@ -6,11 +6,11 @@
 // home-timeline contract — regardless of that post's own visibility, so
 // following/unfollowing is the ALLOW/DENY gate on home-timeline reach.
 //
-// PERSONA SAFETY NOTE: this file must never make "user-b" or "user-c" follow
-// "user-a" — the merged post-visibility.feature relies on user-b being an
-// ACCEPTED follower and user-c being a NON-follower of user-a as load-bearing
+// PERSONA SAFETY NOTE: this file must never make "e2e-tenant2-mastodon" or "e2e-mastodon-2" follow
+// "e2e-mastodon" — the merged post-visibility.feature relies on e2e-tenant2-mastodon being an
+// ACCEPTED follower and e2e-mastodon-2 being a NON-follower of e2e-mastodon as load-bearing
 // preconditions for its own ALLOW/DENY assertions, and follows are not undone
-// between scenarios on a live stack. "locked-user" carries no such
+// between scenarios on a live stack. "e2e-mastodon-domainlocked" carries no such
 // reservation (their domain-lock only restricts their own OUTBOUND reach, not
 // who they may follow), so it is the safe actor for a UI-driven follow demo.
 //

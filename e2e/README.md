@@ -42,7 +42,7 @@ real surfaces (`mastodon.routes.ts`, `session.service.ts`,
     *Note:* the feature says the host bounces a session without `ROLE_MASTODON`
     to the login page. The host route (`social/mastodon` in the host shell's
     `src/app/app.routes.ts`) uses `registeredGuard`, which checks only that
-    registration is complete. The seed `no-mastodon` persona is registered, so
+    registration is complete. The seed `e2e-user` persona is registered, so
     that guard would admit it, and a signed-in user the guard does refuse goes to
     `/home?denied=…`, not `/login`. `ROLE_MASTODON` is enforced by the gateway
     route-access rules and the user-bff hsproxy (`hasRole('MASTODON')`). The DENY
@@ -69,7 +69,7 @@ real surfaces (`mastodon.routes.ts`, `session.service.ts`,
   (public/unlisted/private/direct), proven by OBSERVATION across per-persona
   contexts. Each scenario creates a real status (id captured off the POST
   response), then observes it, or its honest absence, always after a positive
-  control. Observers: another user; a cross-domain session (`user-b` rides
+  control. Observers: another user; a cross-domain session (`e2e-tenant2-mastodon` rides
   domain-B's homeserver through the BFF hsproxy); the RAW unauthenticated public
   timeline (`E2E_MASTODON_URL`). A follower seed goes through the real API.
 - **`features/social/domainlock-serverside.feature`** — the force-local MRF

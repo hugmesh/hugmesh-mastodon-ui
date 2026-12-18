@@ -9,7 +9,7 @@
 #
 # HONESTY CONTRACT:
 #   - every conversation asserted here is created by a DIFFERENT persona than
-#     the observer (user-c direct-messages user-a) — a pass can never be
+#     the observer (e2e-mastodon-2 direct-messages e2e-mastodon) — a pass can never be
 #     explained by the observer seeing their own outbound draft.
 #   - the ALLOW (the addressed recipient's Conversations carries it, attributed
 #     to the real sender) is paired with a DENY (an un-addressed bystander's own
@@ -27,20 +27,20 @@
 Feature: Direct messages — cross-user delivery, honest mailbox scoping, private reply
 
   Scenario: a direct message reaches the addressee attributed to its sender, never an un-addressed bystander
-    Given "user-a" has a seeded session in their own context
-    And "user-b" has a seeded session in their own context
-    And "user-c" has a seeded session in their own context
-    When "user-c" navigates to "/social/mastodon"
-    And "user-c" posts a direct status to "user-a" tagged "dm-scope"
-    Then the "dm-scope" status appears in the conversations of "user-a" within 90 seconds
-    And "user-a" sees the "dm-scope" conversation attributed to "user-c"
-    And the "dm-scope" status never appears in the conversations of "user-b"
+    Given "e2e-mastodon" has a seeded session in their own context
+    And "e2e-tenant2-mastodon" has a seeded session in their own context
+    And "e2e-mastodon-2" has a seeded session in their own context
+    When "e2e-mastodon-2" navigates to "/social/mastodon"
+    And "e2e-mastodon-2" posts a direct status to "e2e-mastodon" tagged "dm-scope"
+    Then the "dm-scope" status appears in the conversations of "e2e-mastodon" within 90 seconds
+    And "e2e-mastodon" sees the "dm-scope" conversation attributed to "e2e-mastodon-2"
+    And the "dm-scope" status never appears in the conversations of "e2e-tenant2-mastodon"
 
   Scenario: the recipient replies privately from the conversation and the reply reaches the sender
-    Given "user-a" has a seeded session in their own context
-    And "user-c" has a seeded session in their own context
-    When "user-c" navigates to "/social/mastodon"
-    And "user-c" posts a direct status to "user-a" tagged "dm-reply-src"
-    Then the "dm-reply-src" status appears in the conversations of "user-a" within 90 seconds
-    When "user-a" replies privately to the "dm-reply-src" conversation tagged "dm-reply"
-    Then the "dm-reply" status appears in the conversations of "user-c" within 90 seconds
+    Given "e2e-mastodon" has a seeded session in their own context
+    And "e2e-mastodon-2" has a seeded session in their own context
+    When "e2e-mastodon-2" navigates to "/social/mastodon"
+    And "e2e-mastodon-2" posts a direct status to "e2e-mastodon" tagged "dm-reply-src"
+    Then the "dm-reply-src" status appears in the conversations of "e2e-mastodon" within 90 seconds
+    When "e2e-mastodon" replies privately to the "dm-reply-src" conversation tagged "dm-reply"
+    Then the "dm-reply" status appears in the conversations of "e2e-mastodon-2" within 90 seconds

@@ -18,10 +18,10 @@
 Feature: Explore — trending tabs each drive their own endpoint and panel
 
   Scenario: each trending tab requests its matching trends endpoint and shows its panel
-    Given "user-a" has a seeded session in their own context
-    When "user-a" navigates to "/social/mastodon/explore"
-    Then "user-a" sees the "posts" trending panel
-    When "user-a" selects the "tags" trending tab and its trends endpoint responds
-    Then "user-a" sees the "tags" trending panel
-    When "user-a" selects the "links" trending tab and its trends endpoint responds
-    Then "user-a" sees the "links" trending panel
+    Given "e2e-mastodon" has a seeded session in their own context
+    When "e2e-mastodon" navigates to "/social/mastodon/explore"
+    Then "e2e-mastodon" sees the "posts" trending panel
+    When "e2e-mastodon" selects the "tags" trending tab and its trends endpoint responds
+    Then "e2e-mastodon" sees the "tags" trending panel
+    When "e2e-mastodon" selects the "links" trending tab and its trends endpoint responds
+    Then "e2e-mastodon" sees the "links" trending panel

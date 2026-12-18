@@ -8,7 +8,7 @@
 #
 # HONESTY CONTRACT:
 #   - the conversation asserted here is created by a DIFFERENT persona than the
-#     observer (user-c direct-messages user-a), same as direct-messages.feature —
+#     observer (e2e-mastodon-2 direct-messages e2e-mastodon), same as direct-messages.feature —
 #     a pass can never be explained by the observer seeing their own draft.
 #   - the thread-navigation scenario asserts on REAL ordered statuses it created
 #     itself (two tagged messages), not on pre-seeded fixtures.
@@ -36,49 +36,49 @@
 Feature: VN chat mode — a direct conversation presented as a visual novel
 
   Background:
-    Given "user-a" has a seeded session in their own context
-    And "user-c" has a seeded session in their own context
-    And "user-c" posts a direct status to "user-a" tagged "vn-seed"
-    And the "vn-seed" status appears in the conversations of "user-a" within 90 seconds
+    Given "e2e-mastodon" has a seeded session in their own context
+    And "e2e-mastodon-2" has a seeded session in their own context
+    And "e2e-mastodon-2" posts a direct status to "e2e-mastodon" tagged "vn-seed"
+    And the "vn-seed" status appears in the conversations of "e2e-mastodon" within 90 seconds
 
   Scenario: toggling VN mode swaps the conversation into the visual-novel stage and back
-    When "user-a" navigates to "/social/mastodon/direct"
-    And "user-a" toggles VN mode on the "vn-seed" conversation
+    When "e2e-mastodon" navigates to "/social/mastodon/direct"
+    And "e2e-mastodon" toggles VN mode on the "vn-seed" conversation
     Then the VN toggle of the "vn-seed" conversation reads pressed
     And the visual-novel stage is shown for the "vn-seed" conversation
-    And the VN dialogue box shows the "vn-seed" message attributed to "user-c"
-    And a participant sprite for "user-c" is highlighted as the speaker
-    When "user-a" toggles VN mode on the "vn-seed" conversation
+    And the VN dialogue box shows the "vn-seed" message attributed to "e2e-mastodon-2"
+    And a participant sprite for "e2e-mastodon-2" is highlighted as the speaker
+    When "e2e-mastodon" toggles VN mode on the "vn-seed" conversation
     Then the classic conversation row is shown for the "vn-seed" conversation
 
   Scenario: Prev/Next/Latest walk the real thread one message at a time
-    Given "user-c" replies to the "vn-seed" conversation tagged "vn-step-2"
-    And the "vn-step-2" status appears in the conversations of "user-a" within 90 seconds
-    When "user-a" navigates to "/social/mastodon/direct"
-    And "user-a" toggles VN mode on the "vn-seed" conversation
+    Given "e2e-mastodon-2" replies to the "vn-seed" conversation tagged "vn-step-2"
+    And the "vn-step-2" status appears in the conversations of "e2e-mastodon" within 90 seconds
+    When "e2e-mastodon" navigates to "/social/mastodon/direct"
+    And "e2e-mastodon" toggles VN mode on the "vn-seed" conversation
     Then the VN dialogue box shows the "vn-step-2" message
-    When "user-a" presses the VN "Prev" control
+    When "e2e-mastodon" presses the VN "Prev" control
     Then the VN dialogue box shows the "vn-seed" message
     And the VN "Prev" control is disabled at the oldest message
-    When "user-a" presses the VN "Latest" control
+    When "e2e-mastodon" presses the VN "Latest" control
     Then the VN dialogue box shows the "vn-step-2" message
 
   Scenario: the scene and prop choice is personal and survives a full reload
-    When "user-a" navigates to "/social/mastodon/direct"
-    And "user-a" toggles VN mode on the "vn-seed" conversation
-    And "user-a" opens the VN scene picker
-    And "user-a" picks the "Night city" scene
-    And "user-a" enables the "Lamp" prop
+    When "e2e-mastodon" navigates to "/social/mastodon/direct"
+    And "e2e-mastodon" toggles VN mode on the "vn-seed" conversation
+    And "e2e-mastodon" opens the VN scene picker
+    And "e2e-mastodon" picks the "Night city" scene
+    And "e2e-mastodon" enables the "Lamp" prop
     Then the VN stage background is the "Night city" scene
-    When "user-a" reloads the page
-    And "user-a" toggles VN mode on the "vn-seed" conversation
+    When "e2e-mastodon" reloads the page
+    And "e2e-mastodon" toggles VN mode on the "vn-seed" conversation
     Then the VN stage background is the "Night city" scene
     And the "Lamp" prop is on the VN stage
 
   Scenario: replying from the VN dialogue seam delivers a real direct reply to the sender
-    When "user-a" navigates to "/social/mastodon/direct"
-    And "user-a" toggles VN mode on the "vn-seed" conversation
-    And "user-a" replies from the VN reply seam tagged "vn-reply"
+    When "e2e-mastodon" navigates to "/social/mastodon/direct"
+    And "e2e-mastodon" toggles VN mode on the "vn-seed" conversation
+    And "e2e-mastodon" replies from the VN reply seam tagged "vn-reply"
     Then the captured "vn-reply" POST response has visibility "direct" and a set in_reply_to_id
     And the VN dialogue box shows the "vn-reply" message
-    And the "vn-reply" status appears in the conversations of "user-c" within 90 seconds
+    And the "vn-reply" status appears in the conversations of "e2e-mastodon-2" within 90 seconds
