@@ -27,38 +27,38 @@ Feature: Mastodon social surface — platform-role access and role-tiered action
   So the social surface and its moderation powers never leak to an under-privileged user
 
   Scenario: a ROLE_MASTODON user reaches the social timeline (ALLOW)
-    Given "user-a" has a seeded session
-    When "user-a" navigates to "/social/mastodon"
-    Then "user-a" sees the "mastodon-view" view
+    Given "e2e-mastodon" has a seeded session
+    When "e2e-mastodon" navigates to "/social/mastodon"
+    Then "e2e-mastodon" sees the "mastodon-view" view
 
   Scenario: a user without ROLE_MASTODON is bounced from the social surface (DENY)
-    Given "no-mastodon" has a seeded session
-    When "no-mastodon" navigates to "/social/mastodon"
-    Then "no-mastodon" is redirected to the login page
+    Given "e2e-user" has a seeded session
+    When "e2e-user" navigates to "/social/mastodon"
+    Then "e2e-user" is redirected to the login page
 
   Scenario: a plain social user gets only the USER tier (ALLOW + DENY floor)
-    Given "user-a" has a seeded session
-    When "user-a" navigates to "/social/mastodon"
-    And "user-a" opens the actions menu on the first post
-    Then "user-a" sees the "tier-user" tier
-    And "user-a" can use the "user-block-mastodon" control
-    And "user-a" does not see the "tier-mod" tier
-    And "user-a" does not see the "tier-admin" tier
+    Given "e2e-mastodon" has a seeded session
+    When "e2e-mastodon" navigates to "/social/mastodon"
+    And "e2e-mastodon" opens the actions menu on the first post
+    Then "e2e-mastodon" sees the "tier-user" tier
+    And "e2e-mastodon" can use the "user-block-mastodon" control
+    And "e2e-mastodon" does not see the "tier-mod" tier
+    And "e2e-mastodon" does not see the "tier-admin" tier
 
   Scenario: a mod gets the USER and MOD tiers but never the ADMIN tier
-    Given "mod-a" has a seeded session
-    When "mod-a" navigates to "/social/mastodon"
-    And "mod-a" opens the actions menu on the first post
-    Then "mod-a" sees the "tier-user" tier
-    And "mod-a" sees the "tier-mod" tier
-    And "mod-a" can use the "mod-block-user" control
-    And "mod-a" does not see the "tier-admin" tier
+    Given "e2e-mastodon-mod" has a seeded session
+    When "e2e-mastodon-mod" navigates to "/social/mastodon"
+    And "e2e-mastodon-mod" opens the actions menu on the first post
+    Then "e2e-mastodon-mod" sees the "tier-user" tier
+    And "e2e-mastodon-mod" sees the "tier-mod" tier
+    And "e2e-mastodon-mod" can use the "mod-block-user" control
+    And "e2e-mastodon-mod" does not see the "tier-admin" tier
 
   Scenario: an admin gets all three tiers, with the real decide-effect disclosure
-    Given "admin-a" has a seeded session
-    When "admin-a" navigates to "/social/mastodon"
-    And "admin-a" opens the actions menu on the first post
-    Then "admin-a" sees the "tier-user" tier
-    And "admin-a" sees the "tier-mod" tier
-    And "admin-a" sees the "tier-admin" tier
-    And "admin-a" sees the admin decide-effect disclosure
+    Given "e2e-mastodon-admin" has a seeded session
+    When "e2e-mastodon-admin" navigates to "/social/mastodon"
+    And "e2e-mastodon-admin" opens the actions menu on the first post
+    Then "e2e-mastodon-admin" sees the "tier-user" tier
+    And "e2e-mastodon-admin" sees the "tier-mod" tier
+    And "e2e-mastodon-admin" sees the "tier-admin" tier
+    And "e2e-mastodon-admin" sees the admin decide-effect disclosure

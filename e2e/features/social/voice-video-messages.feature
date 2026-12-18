@@ -39,50 +39,50 @@
 Feature: Voice & video messages in chats — record, attach, deliver, play back
 
   Scenario: a recorded voice message reaches the other side of a direct conversation and plays back
-    Given "user-a" has a seeded session in their own context with fake media capture granted
-    And "user-c" has a seeded session in their own context
-    When "user-c" navigates to "/social/mastodon"
-    And "user-c" posts a direct status to "user-a" tagged "vm-thread"
-    Then the "vm-thread" status appears in the conversations of "user-a" within 90 seconds
-    When "user-a" opens the reply composer on the "vm-thread" conversation
-    And "user-a" records a voice message for 3 seconds and stops
+    Given "e2e-mastodon" has a seeded session in their own context with fake media capture granted
+    And "e2e-mastodon-2" has a seeded session in their own context
+    When "e2e-mastodon-2" navigates to "/social/mastodon"
+    And "e2e-mastodon-2" posts a direct status to "e2e-mastodon" tagged "vm-thread"
+    Then the "vm-thread" status appears in the conversations of "e2e-mastodon" within 90 seconds
+    When "e2e-mastodon" opens the reply composer on the "vm-thread" conversation
+    And "e2e-mastodon" records a voice message for 3 seconds and stops
     Then the composer shows a voice take preview with attach and discard controls
-    When "user-a" attaches the recorded take
+    When "e2e-mastodon" attaches the recorded take
     Then a real audio media upload is captured with a "voice-message-" filename
-    When "user-a" sends the reply tagged "vm-voice-reply"
-    Then the "vm-voice-reply" status appears in the conversations of "user-c" within 90 seconds
-    And the "vm-voice-reply" status renders an audio player for "user-c"
+    When "e2e-mastodon" sends the reply tagged "vm-voice-reply"
+    Then the "vm-voice-reply" status appears in the conversations of "e2e-mastodon-2" within 90 seconds
+    And the "vm-voice-reply" status renders an audio player for "e2e-mastodon-2"
 
   Scenario: a recorded video message shows a live self-view while recording and delivers as playable video
-    Given "user-a" has a seeded session in their own context with fake media capture granted
-    And "user-c" has a seeded session in their own context
-    When "user-c" navigates to "/social/mastodon"
-    And "user-c" posts a direct status to "user-a" tagged "vm-video-thread"
-    Then the "vm-video-thread" status appears in the conversations of "user-a" within 90 seconds
-    When "user-a" opens the reply composer on the "vm-video-thread" conversation
-    And "user-a" starts recording a video message
+    Given "e2e-mastodon" has a seeded session in their own context with fake media capture granted
+    And "e2e-mastodon-2" has a seeded session in their own context
+    When "e2e-mastodon-2" navigates to "/social/mastodon"
+    And "e2e-mastodon-2" posts a direct status to "e2e-mastodon" tagged "vm-video-thread"
+    Then the "vm-video-thread" status appears in the conversations of "e2e-mastodon" within 90 seconds
+    When "e2e-mastodon" opens the reply composer on the "vm-video-thread" conversation
+    And "e2e-mastodon" starts recording a video message
     Then the composer shows a muted live camera preview and a running mm:ss clock
-    When "user-a" stops the recording after 3 seconds and attaches the recorded take
+    When "e2e-mastodon" stops the recording after 3 seconds and attaches the recorded take
     Then a real video media upload is captured with a "video-message-" filename
-    When "user-a" sends the reply tagged "vm-video-reply"
-    Then the "vm-video-reply" status appears in the conversations of "user-c" within 90 seconds
-    And the "vm-video-reply" status renders a video player for "user-c"
+    When "e2e-mastodon" sends the reply tagged "vm-video-reply"
+    Then the "vm-video-reply" status appears in the conversations of "e2e-mastodon-2" within 90 seconds
+    And the "vm-video-reply" status renders a video player for "e2e-mastodon-2"
 
   Scenario: cancelling a recording and discarding a take never upload anything
-    Given "user-a" has a seeded session in their own context with fake media capture granted
-    When "user-a" navigates to "/social/mastodon"
-    And "user-a" starts recording a voice message
-    And "user-a" cancels the recording
+    Given "e2e-mastodon" has a seeded session in their own context with fake media capture granted
+    When "e2e-mastodon" navigates to "/social/mastodon"
+    And "e2e-mastodon" starts recording a voice message
+    And "e2e-mastodon" cancels the recording
     Then no media upload request was issued
-    When "user-a" records a voice message for 2 seconds and stops
-    And "user-a" discards the recorded take
+    When "e2e-mastodon" records a voice message for 2 seconds and stops
+    And "e2e-mastodon" discards the recorded take
     Then no media upload request was issued
     And the composer shows no pending attachments
 
   Scenario: microphone permission denied is surfaced fail-soft and the composer stays usable
-    Given "user-a" has a seeded session in their own context with microphone access blocked
-    When "user-a" navigates to "/social/mastodon"
-    And "user-a" starts recording a voice message
+    Given "e2e-mastodon" has a seeded session in their own context with microphone access blocked
+    When "e2e-mastodon" navigates to "/social/mastodon"
+    And "e2e-mastodon" starts recording a voice message
     Then the composer shows a recorder status explaining access was denied
     And no media upload request was issued
-    And "user-a" can still submit a plain text status tagged "vm-denied-text"
+    And "e2e-mastodon" can still submit a plain text status tagged "vm-denied-text"

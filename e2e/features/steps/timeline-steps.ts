@@ -180,7 +180,7 @@ Then(
     if (!created.id) throw new Error(`status "${tag}" has no captured id — the posting step must capture it.`);
     const page = pageOf(user(username).username);
     // Status ids are instance-local, so the observer must live on the SAME
-    // homeserver as the author (see roles.ts user-c).
+    // homeserver as the author (see roles.ts e2e-mastodon-2).
     await page.goto(`/social/mastodon/status/${created.id}`, { waitUntil: 'domcontentloaded' });
     const focused = page.locator('[data-testid="status-focused"]');
     await expect(focused).toBeVisible({ timeout: 15_000 });

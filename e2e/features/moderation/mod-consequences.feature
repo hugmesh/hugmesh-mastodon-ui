@@ -21,8 +21,8 @@
 #      polled at the hsproxy until it actually rejects, THEN the composer's
 #      announced error is asserted.
 #
-# The block/ban target is the DEDICATED "user-victim" persona so these
-# destructive, server-wide actions never poison user-a/user-b for the rest of
+# The block/ban target is the DEDICATED "e2e-mastodon-3" persona so these
+# destructive, server-wide actions never poison e2e-mastodon/e2e-tenant2-mastodon for the rest of
 # the run. CAVEAT for live runs: server-wide user/instance blocks have no
 # unblock endpoint on the mod-bff, so this feature needs a reseedable stack
 # (run it in isolation or reseed after).
@@ -44,45 +44,45 @@ Feature: Moderation consequences — honest envelopes and observable server-wide
   And the platform must actually enforce it against the target and every observer
 
   Scenario: a server-wide user block is honest to the mod and silences the author for observers
-    Given "mod-a" has a seeded session in their own context
-    And "user-victim" has a seeded session in their own context
-    And "user-c" has a seeded session in their own context
-    When "user-victim" navigates to "/social/mastodon"
-    And "user-victim" posts a "public" status tagged "blk"
-    Then the "blk" status appears in the federated timeline of "user-c" within 30 seconds
-    When "mod-a" navigates to "/social/mastodon/public"
-    And "mod-a" opens the actions menu on the "blk" status
-    And "mod-a" clicks the "mod-block-user" control in the actions panel
-    Then "mod-a" sees the moderation outcome disclosed truthfully
-    And the "blk" status disappears from the federated timeline of "user-c" within 120 seconds
-    And the mastodon proxy rejects posts from "user-victim" within 120 seconds
-    When "user-victim" navigates to "/social/mastodon"
-    And "user-victim" attempts to post a status tagged "blk-after"
-    Then "user-victim" sees the compose submit rejected with an announced error
+    Given "e2e-mastodon-mod" has a seeded session in their own context
+    And "e2e-mastodon-3" has a seeded session in their own context
+    And "e2e-mastodon-2" has a seeded session in their own context
+    When "e2e-mastodon-3" navigates to "/social/mastodon"
+    And "e2e-mastodon-3" posts a "public" status tagged "blk"
+    Then the "blk" status appears in the federated timeline of "e2e-mastodon-2" within 30 seconds
+    When "e2e-mastodon-mod" navigates to "/social/mastodon/public"
+    And "e2e-mastodon-mod" opens the actions menu on the "blk" status
+    And "e2e-mastodon-mod" clicks the "mod-block-user" control in the actions panel
+    Then "e2e-mastodon-mod" sees the moderation outcome disclosed truthfully
+    And the "blk" status disappears from the federated timeline of "e2e-mastodon-2" within 120 seconds
+    And the mastodon proxy rejects posts from "e2e-mastodon-3" within 120 seconds
+    When "e2e-mastodon-3" navigates to "/social/mastodon"
+    And "e2e-mastodon-3" attempts to post a status tagged "blk-after"
+    Then "e2e-mastodon-3" sees the compose submit rejected with an announced error
 
   Scenario: a server-wide instance block removes that host's posts from timelines
-    Given "mod-a" has a seeded session in their own context
-    And "user-b" has a seeded session in their own context
-    And "user-c" has a seeded session in their own context
-    When "user-b" navigates to "/social/mastodon"
-    And "user-b" posts a "public" status tagged "inst-blk"
-    Then the "inst-blk" status appears in the federated timeline of "mod-a" within 90 seconds
-    When "mod-a" opens the actions menu on the "inst-blk" status
-    And "mod-a" clicks the "mod-block-instance" control in the actions panel
-    Then "mod-a" sees the moderation outcome disclosed truthfully
-    And the "inst-blk" status disappears from the federated timeline of "user-c" within 120 seconds
+    Given "e2e-mastodon-mod" has a seeded session in their own context
+    And "e2e-tenant2-mastodon" has a seeded session in their own context
+    And "e2e-mastodon-2" has a seeded session in their own context
+    When "e2e-tenant2-mastodon" navigates to "/social/mastodon"
+    And "e2e-tenant2-mastodon" posts a "public" status tagged "inst-blk"
+    Then the "inst-blk" status appears in the federated timeline of "e2e-mastodon-mod" within 90 seconds
+    When "e2e-mastodon-mod" opens the actions menu on the "inst-blk" status
+    And "e2e-mastodon-mod" clicks the "mod-block-instance" control in the actions panel
+    Then "e2e-mastodon-mod" sees the moderation outcome disclosed truthfully
+    And the "inst-blk" status disappears from the federated timeline of "e2e-mastodon-2" within 120 seconds
 
   Scenario: the Matrix leg surfaces STUBBED honestly — never a fake success
-    Given "mod-a" has a seeded session in their own context
-    When "mod-a" requests a "matrix"-platform server block of "user-victim"
+    Given "e2e-mastodon-mod" has a seeded session in their own context
+    When "e2e-mastodon-mod" requests a "matrix"-platform server block of "e2e-mastodon-3"
     Then the block response is the honest stubbed envelope
 
   Scenario: a banned user cannot post — pending-reconcile envelope, then a real announced denial
-    Given "mod-a" has a seeded session in their own context
-    And "user-victim" has a seeded session in their own context
-    When "mod-a" bans "user-victim" from the mastodon platform
+    Given "e2e-mastodon-mod" has a seeded session in their own context
+    And "e2e-mastodon-3" has a seeded session in their own context
+    When "e2e-mastodon-mod" bans "e2e-mastodon-3" from the mastodon platform
     Then the moderation response is the honest pending-reconcile envelope
-    And the mastodon proxy rejects posts from "user-victim" within 120 seconds
-    When "user-victim" navigates to "/social/mastodon"
-    And "user-victim" attempts to post a status tagged "ban-after"
-    Then "user-victim" sees the compose submit rejected with an announced error
+    And the mastodon proxy rejects posts from "e2e-mastodon-3" within 120 seconds
+    When "e2e-mastodon-3" navigates to "/social/mastodon"
+    And "e2e-mastodon-3" attempts to post a status tagged "ban-after"
+    Then "e2e-mastodon-3" sees the compose submit rejected with an announced error

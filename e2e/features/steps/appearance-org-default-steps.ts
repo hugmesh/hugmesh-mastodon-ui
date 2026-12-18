@@ -109,7 +109,7 @@ Then(
 );
 
 When('{string} resets their own appearance to default', async ({ user }, username: string) => {
-  // Restore user-c's per-user prefs so the isolation scenario leaves no durable
+  // Restore e2e-mastodon-2's per-user prefs so the isolation scenario leaves no durable
   // customisation behind (appearance-reset → PreferencesService.resetToDefault).
   const page = pageOf(user(username).username);
   await openPanel(page);

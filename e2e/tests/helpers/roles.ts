@@ -65,53 +65,53 @@ export const SEED_USERS: SeedUser[] = [
   //    which key off 'admin'/'mod' only) light up while the mod-bff-api's
   //    hasAnyRole('MOD','ADMIN','SUPERADMIN') chain + the DomainScope
   //    null-predicate admit them ACROSS brands. No `domain` tag on purpose.
-  { username: 'superadmin', passwordEnv: 'E2E_SUPERADMIN_PASSWORD', provider: 'google', roles: ['mastodon', 'superadmin', 'admin'], kind: 'superadmin', registered: true },
+  { username: 'e2e-mastodon-superadmin', passwordEnv: 'E2E_MASTODON_SUPERADMIN_PASSWORD', provider: 'google', roles: ['mastodon', 'superadmin', 'admin'], kind: 'superadmin', registered: true },
 
   // ── Admin — carries the ADMIN tier (isAdmin). The ADMIN moderation-decision
   //    controls (approve/deny) are wired to admin-bff-api's real
   //    POST /bff/admin/moderation/{id}/decide endpoint (mastodon-ui#36); the
   //    admin still gets the MOD tier too (isMod = mod OR admin).
-  { username: 'admin-a', passwordEnv: 'E2E_ADMIN_PASSWORD', provider: 'google', roles: ['mastodon', 'admin'], kind: 'admin', domain: 'domain-a', registered: true },
+  { username: 'e2e-mastodon-admin', passwordEnv: 'E2E_MASTODON_ADMIN_PASSWORD', provider: 'google', roles: ['mastodon', 'admin'], kind: 'admin', domain: 'domain-a', registered: true },
 
   // ── Mod — the MOD tier (server-wide block + moderation queue + refer-up).
   //    isAdmin is FALSE, so the mod must NOT see the ADMIN tier — the cross-user
   //    invariant.
-  { username: 'mod-a', passwordEnv: 'E2E_MOD_PASSWORD', provider: 'discord', roles: ['mastodon', 'mod'], kind: 'mod', domain: 'domain-a', registered: true },
+  { username: 'e2e-mastodon-mod', passwordEnv: 'E2E_MASTODON_MOD_PASSWORD', provider: 'discord', roles: ['mastodon', 'mod'], kind: 'mod', domain: 'domain-a', registered: true },
 
   // ── Plain social user — ROLE_MASTODON only. Gets the USER tier (self-block +
   //    recommend-instance-block) but NEVER the MOD/ADMIN tiers. The DENY floor
   //    for the role-tiered action menu.
-  { username: 'user-a', passwordEnv: 'E2E_USER_PASSWORD', provider: 'google', roles: ['mastodon'], kind: 'user', domain: 'domain-a', registered: true },
+  { username: 'e2e-mastodon', passwordEnv: 'E2E_MASTODON_PASSWORD', provider: 'google', roles: ['mastodon'], kind: 'user', domain: 'domain-a', registered: true },
 
   // ── Domain-B user — a DIFFERENT brand, ROLE_MASTODON. The cross-tenant
   //    isolation scenarios assert their token cannot read domain-A's data, and
   //    the post-visibility matrix uses them as the CROSS-DOMAIN observer (their
   //    session rides domain-B's homeserver via the BFF hsproxy, so what they see
   //    is exactly what FEDERATED to domain-B).
-  { username: 'user-b', passwordEnv: 'E2E_USER_B_PASSWORD', provider: 'discord', roles: ['mastodon'], kind: 'user', domain: 'domain-b', registered: true },
+  { username: 'e2e-tenant2-mastodon', passwordEnv: 'E2E_TENANT2_MASTODON_PASSWORD', provider: 'discord', roles: ['mastodon'], kind: 'user', domain: 'domain-b', registered: true },
 
   // ── Second domain-A user — the SAME-DOMAIN observer for the post-visibility
   //    matrix (permalink positive controls need an observer on the SAME
   //    homeserver: status ids are instance-local, so a domain-B observer can
   //    never dereference a domain-A permalink) and the non-follower DENY leg of
   //    the private-visibility scenario.
-  { username: 'user-c', passwordEnv: 'E2E_USER_C_PASSWORD', provider: 'discord', roles: ['mastodon'], kind: 'user', domain: 'domain-a', registered: true },
+  { username: 'e2e-mastodon-2', passwordEnv: 'E2E_MASTODON_2_PASSWORD', provider: 'discord', roles: ['mastodon'], kind: 'user', domain: 'domain-a', registered: true },
 
   // ── Dedicated moderation-consequence target — the account the mod-consequence
   //    scenarios server-wide-block / mastodon-ban. A SEPARATE persona so the
-  //    destructive actions never poison user-a/user-b for the rest of the run.
-  { username: 'user-victim', passwordEnv: 'E2E_VICTIM_PASSWORD', provider: 'google', roles: ['mastodon'], kind: 'user', domain: 'domain-a', registered: true },
+  //    destructive actions never poison e2e-mastodon/e2e-tenant2-mastodon for the rest of the run.
+  { username: 'e2e-mastodon-3', passwordEnv: 'E2E_MASTODON_3_PASSWORD', provider: 'google', roles: ['mastodon'], kind: 'user', domain: 'domain-a', registered: true },
 
   // ── Domain-locked user — carries `mastodon_domainlocked` (force-local MRF
   //    marker). The composer's local-only toggle is aria-disabled+ENFORCED and
   //    the public/unlisted visibility options are disabled+helptext'd (the real
   //    ALLOW-but-restricted disabled+helptext surface).
-  { username: 'locked-user', passwordEnv: 'E2E_LOCKED_PASSWORD', provider: 'google', roles: ['mastodon', 'mastodon_domainlocked'], kind: 'domainlocked', domain: 'domain-a', registered: true },
+  { username: 'e2e-mastodon-domainlocked', passwordEnv: 'E2E_MASTODON_DOMAINLOCKED_PASSWORD', provider: 'google', roles: ['mastodon', 'mastodon_domainlocked'], kind: 'domainlocked', domain: 'domain-a', registered: true },
 
   // ── No-Mastodon user — authenticated but WITHOUT ROLE_MASTODON. The host's
   //    social guard must DENY access to the social surface entirely. The
   //    platform-role-absent floor.
-  { username: 'no-mastodon', passwordEnv: 'E2E_NOMASTO_PASSWORD', provider: 'google', roles: [], kind: 'no-mastodon', domain: 'domain-a', registered: true },
+  { username: 'e2e-user', passwordEnv: 'E2E_USER_PASSWORD', provider: 'google', roles: [], kind: 'no-mastodon', domain: 'domain-a', registered: true },
 
   // ── Signed-out visitor — NO session at all (the RBAC floor below every role).
   //    Registered in the catalogue so the {string}-keyed steps resolve the

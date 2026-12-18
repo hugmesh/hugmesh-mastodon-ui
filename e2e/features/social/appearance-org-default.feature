@@ -9,7 +9,7 @@
 #   - the admin write is a REAL click on admin-set-default and is believed only
 #     off its PUT /bff/admin/mastodon/appearance-default response (200/202) plus
 #     the announced live-region copy — never the click alone;
-#   - adoption is proven from a DIFFERENT persona's OWN context: user-c reloads
+#   - adoption is proven from a DIFFERENT persona's OWN context: e2e-mastodon-2 reloads
 #     the remote and the mastodon-view root carries data-mastodon-theme with the
 #     admin's chosen value (loadOrgBffDefault only adopts for a caller who has
 #     NOT customised — a fresh context is non-customised);
@@ -25,35 +25,35 @@
 Feature: Admin org-default appearance — a non-customised user inherits it, a customised user keeps their own
 
   Scenario: an admin sets an org default and a never-customised user adopts it on reload
-    Given "admin-a" has a seeded session in their own context
-    And "user-c" has a seeded session in their own context
-    When "admin-a" navigates to "/social/mastodon"
-    And "admin-a" opens the appearance panel
-    And "admin-a" selects the "pastel-sky" theme in the appearance panel
-    And "admin-a" sets the current appearance as the default for everyone
-    Then "admin-a" sees the org-default-saved announcement
-    When "user-c" navigates to "/social/mastodon"
-    Then the remote root for "user-c" carries data-mastodon-theme "pastel-sky" within 30 seconds
+    Given "e2e-mastodon-admin" has a seeded session in their own context
+    And "e2e-mastodon-2" has a seeded session in their own context
+    When "e2e-mastodon-admin" navigates to "/social/mastodon"
+    And "e2e-mastodon-admin" opens the appearance panel
+    And "e2e-mastodon-admin" selects the "pastel-sky" theme in the appearance panel
+    And "e2e-mastodon-admin" sets the current appearance as the default for everyone
+    Then "e2e-mastodon-admin" sees the org-default-saved announcement
+    When "e2e-mastodon-2" navigates to "/social/mastodon"
+    Then the remote root for "e2e-mastodon-2" carries data-mastodon-theme "pastel-sky" within 30 seconds
     # ── restore the brand-wide default so nothing leaks into other features ──
-    When "admin-a" selects the "hug-neon" theme in the appearance panel
-    And "admin-a" sets the current appearance as the default for everyone
+    When "e2e-mastodon-admin" selects the "hug-neon" theme in the appearance panel
+    And "e2e-mastodon-admin" sets the current appearance as the default for everyone
 
   Scenario: a user who customised their theme keeps it despite a new org default
-    Given "admin-a" has a seeded session in their own context
-    And "user-c" has a seeded session in their own context
-    When "user-c" navigates to "/social/mastodon"
-    And "user-c" opens the appearance panel
-    And "user-c" selects the "mono" theme in the appearance panel
-    Then the remote root for "user-c" carries data-mastodon-theme "mono" without reloading
-    When "admin-a" navigates to "/social/mastodon"
-    And "admin-a" opens the appearance panel
-    And "admin-a" selects the "pastel-sky" theme in the appearance panel
-    And "admin-a" sets the current appearance as the default for everyone
-    Then "admin-a" sees the org-default-saved announcement
-    When "user-c" navigates to "/social/mastodon"
-    Then the remote root for "user-c" carries data-mastodon-theme "mono" within 30 seconds
-    # ── restore: org default back to the built-in, and user-c's own prefs reset
-    When "admin-a" selects the "hug-neon" theme in the appearance panel
-    And "admin-a" sets the current appearance as the default for everyone
-    And "user-c" opens the appearance panel
-    And "user-c" resets their own appearance to default
+    Given "e2e-mastodon-admin" has a seeded session in their own context
+    And "e2e-mastodon-2" has a seeded session in their own context
+    When "e2e-mastodon-2" navigates to "/social/mastodon"
+    And "e2e-mastodon-2" opens the appearance panel
+    And "e2e-mastodon-2" selects the "mono" theme in the appearance panel
+    Then the remote root for "e2e-mastodon-2" carries data-mastodon-theme "mono" without reloading
+    When "e2e-mastodon-admin" navigates to "/social/mastodon"
+    And "e2e-mastodon-admin" opens the appearance panel
+    And "e2e-mastodon-admin" selects the "pastel-sky" theme in the appearance panel
+    And "e2e-mastodon-admin" sets the current appearance as the default for everyone
+    Then "e2e-mastodon-admin" sees the org-default-saved announcement
+    When "e2e-mastodon-2" navigates to "/social/mastodon"
+    Then the remote root for "e2e-mastodon-2" carries data-mastodon-theme "mono" within 30 seconds
+    # ── restore: org default back to the built-in, and e2e-mastodon-2's own prefs reset
+    When "e2e-mastodon-admin" selects the "hug-neon" theme in the appearance panel
+    And "e2e-mastodon-admin" sets the current appearance as the default for everyone
+    And "e2e-mastodon-2" opens the appearance panel
+    And "e2e-mastodon-2" resets their own appearance to default

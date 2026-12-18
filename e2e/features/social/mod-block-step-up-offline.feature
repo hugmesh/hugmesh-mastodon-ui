@@ -16,10 +16,10 @@ Feature: Server-wide block step-up — an unreachable challenge is reported hone
     Given the home timeline API is stubbed with one post
     And the server-wide block is stubbed to demand a step-up
     And the login remote entry is stubbed as absent
-    And "mod-a" has a seeded client-side session
+    And "e2e-mastodon-mod" has a seeded client-side session
     And a visitor opens the Home standalone page
-    When "mod-a" opens the actions menu on the first post
-    And "mod-a" requests a server-wide user block
+    When "e2e-mastodon-mod" opens the actions menu on the first post
+    And "e2e-mastodon-mod" requests a server-wide user block
     Then the block outcome reads "NOT applied" as an alert
     And the server-wide block was posted 1 time
     And the server-wide block buttons are enabled again
@@ -28,10 +28,10 @@ Feature: Server-wide block step-up — an unreachable challenge is reported hone
     Given the home timeline API is stubbed with one post
     And the server-wide block is stubbed to refuse on role
     And the login remote entry is stubbed as absent
-    And "mod-a" has a seeded client-side session
+    And "e2e-mastodon-mod" has a seeded client-side session
     And a visitor opens the Home standalone page
-    When "mod-a" opens the actions menu on the first post
-    And "mod-a" requests a server-wide user block
+    When "e2e-mastodon-mod" opens the actions menu on the first post
+    And "e2e-mastodon-mod" requests a server-wide user block
     Then the block outcome reads "Could not record the server-wide user block." as an alert
     And the login remote entry was requested 0 times
     And the server-wide block buttons are enabled again

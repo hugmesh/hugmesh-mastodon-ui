@@ -24,36 +24,36 @@ Feature: mastodon-ui accessibility — skip link, feed landmark, menu focus, liv
   So I can read the timeline and operate every action without a mouse
 
   Scenario: the skip link is the first tab stop and moves focus to main
-    Given "user-a" has a seeded session
-    When "user-a" navigates to "/social/mastodon"
-    Then "user-a" can tab to the skip link
+    Given "e2e-mastodon" has a seeded session
+    When "e2e-mastodon" navigates to "/social/mastodon"
+    Then "e2e-mastodon" can tab to the skip link
     And activating the skip link moves focus to the main region
 
   Scenario: the timeline is a named landmark exposing a feed role
-    Given "user-a" has a seeded session
-    When "user-a" navigates to "/social/mastodon"
+    Given "e2e-mastodon" has a seeded session
+    When "e2e-mastodon" navigates to "/social/mastodon"
     Then the "mastodon-view" view has an accessible name
     And the timeline feed exposes a feed role
 
   Scenario: the actions menu trigger exposes a popup and a named panel
-    Given "user-a" has a seeded session
-    When "user-a" navigates to "/social/mastodon"
-    Then the "user-a" actions trigger exposes a popup
-    When "user-a" opens the actions menu on the first post
+    Given "e2e-mastodon" has a seeded session
+    When "e2e-mastodon" navigates to "/social/mastodon"
+    Then the "e2e-mastodon" actions trigger exposes a popup
+    When "e2e-mastodon" opens the actions menu on the first post
     Then the actions panel is a named group
 
   Scenario: Escape closes the actions panel and restores focus to the trigger
-    Given "user-a" has a seeded session
-    When "user-a" navigates to "/social/mastodon"
-    And "user-a" opens the actions menu on the first post
-    And "user-a" presses Escape in the actions panel
+    Given "e2e-mastodon" has a seeded session
+    When "e2e-mastodon" navigates to "/social/mastodon"
+    And "e2e-mastodon" opens the actions menu on the first post
+    And "e2e-mastodon" presses Escape in the actions panel
     Then focus is restored to the actions trigger
 
   Scenario: an async action outcome is announced via a live region
-    Given "user-a" has a seeded session
-    When "user-a" navigates to "/social/mastodon"
-    And "user-a" opens the actions menu on the first post
-    Then "user-a" can use the "user-block-mastodon" control
+    Given "e2e-mastodon" has a seeded session
+    When "e2e-mastodon" navigates to "/social/mastodon"
+    And "e2e-mastodon" opens the actions menu on the first post
+    Then "e2e-mastodon" can use the "user-block-mastodon" control
     And the action outcome is announced via a live region
 
   Scenario: an over-length draft is announced as an assertive alert and blocks posting
@@ -61,7 +61,7 @@ Feature: mastodon-ui accessibility — skip link, feed landmark, menu focus, liv
     # aria-live=assertive) the moment remaining() goes negative, and canPost()
     # disables the submit button — the announcement and the enforcement are
     # asserted together so the alert is never decoration.
-    Given "user-a" has a seeded session
-    When "user-a" navigates to "/social/mastodon"
-    And "user-a" types an over-length draft into the composer
+    Given "e2e-mastodon" has a seeded session
+    When "e2e-mastodon" navigates to "/social/mastodon"
+    And "e2e-mastodon" types an over-length draft into the composer
     Then the compose over-length error is an assertive alert

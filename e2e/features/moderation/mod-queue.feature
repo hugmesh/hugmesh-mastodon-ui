@@ -15,28 +15,28 @@ Feature: Moderation queue & server-wide block — the MOD/ADMIN shared surface
   So abuse is handled for every user, with escalation to an admin for final calls
 
   Scenario: a mod can open the server-wide moderation queue
-    Given "mod-a" has a seeded session
-    When "mod-a" navigates to "/social/mastodon"
-    And "mod-a" opens the actions menu on the first post
-    Then "mod-a" sees the "tier-mod" tier
-    And "mod-a" can use the "mod-load-queue" control
+    Given "e2e-mastodon-mod" has a seeded session
+    When "e2e-mastodon-mod" navigates to "/social/mastodon"
+    And "e2e-mastodon-mod" opens the actions menu on the first post
+    Then "e2e-mastodon-mod" sees the "tier-mod" tier
+    And "e2e-mastodon-mod" can use the "mod-load-queue" control
 
   Scenario: a mod can issue a server-wide block (affects everyone)
-    Given "mod-a" has a seeded session
-    When "mod-a" navigates to "/social/mastodon"
-    And "mod-a" opens the actions menu on the first post
-    Then "mod-a" can use the "mod-block-user" control
+    Given "e2e-mastodon-mod" has a seeded session
+    When "e2e-mastodon-mod" navigates to "/social/mastodon"
+    And "e2e-mastodon-mod" opens the actions menu on the first post
+    Then "e2e-mastodon-mod" can use the "mod-block-user" control
 
   Scenario: an admin also reaches the MOD tier (admin folds into mod)
-    Given "admin-a" has a seeded session
-    When "admin-a" navigates to "/social/mastodon"
-    And "admin-a" opens the actions menu on the first post
-    Then "admin-a" sees the "tier-mod" tier
-    And "admin-a" can use the "mod-load-queue" control
+    Given "e2e-mastodon-admin" has a seeded session
+    When "e2e-mastodon-admin" navigates to "/social/mastodon"
+    And "e2e-mastodon-admin" opens the actions menu on the first post
+    Then "e2e-mastodon-admin" sees the "tier-mod" tier
+    And "e2e-mastodon-admin" can use the "mod-load-queue" control
 
   Scenario: the mod-bff moderation queue requires a mod/admin role (API ALLOW)
-    Given "mod-a" has a seeded session
-    When "mod-a" GETs "/bff/mod/moderation"
+    Given "e2e-mastodon-mod" has a seeded session
+    When "e2e-mastodon-mod" GETs "/bff/mod/moderation"
     Then the response status is 200
 
   Scenario: a signed-out visitor is bounced from the social surface and sees no moderation controls
@@ -58,12 +58,12 @@ Feature: Moderation queue & server-wide block — the MOD/ADMIN shared surface
     # SUPERADMIN is the cross-domain infra control plane: mod-bff admits it via
     # hasAnyRole('MOD','ADMIN','SUPERADMIN') with the DomainScope null predicate
     # (no per-brand filter), and the UI role tiers light up because Casdoor
-    # grants 'admin' alongside 'superadmin'. ALLOW pair for the SUPERADMIN row
-    # of the role matrix — the DENY floor is already held by user-a above.
-    Given "superadmin" has a seeded session
-    When "superadmin" navigates to "/social/mastodon"
-    And "superadmin" opens the actions menu on the first post
-    Then "superadmin" sees the "tier-mod" tier
-    And "superadmin" can use the "mod-load-queue" control
-    When "superadmin" GETs "/bff/mod/moderation"
+    # grants 'admin' alongside 'e2e-mastodon-superadmin'. ALLOW pair for the SUPERADMIN row
+    # of the role matrix — the DENY floor is already held by e2e-mastodon above.
+    Given "e2e-mastodon-superadmin" has a seeded session
+    When "e2e-mastodon-superadmin" navigates to "/social/mastodon"
+    And "e2e-mastodon-superadmin" opens the actions menu on the first post
+    Then "e2e-mastodon-superadmin" sees the "tier-mod" tier
+    And "e2e-mastodon-superadmin" can use the "mod-load-queue" control
+    When "e2e-mastodon-superadmin" GETs "/bff/mod/moderation"
     Then the response status is 200
