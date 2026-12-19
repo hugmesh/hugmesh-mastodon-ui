@@ -55,6 +55,7 @@ export class FitInViewportDirective implements AfterViewInit, OnDestroy {
   /** Public so a test can run it synchronously. */
   fit(): void {
     const panel = this.el.nativeElement;
+    if (getComputedStyle(panel).position === 'static') return;   // an inline (in-flow) variant: nothing to place
     const anchor = (panel.offsetParent as HTMLElement | null) ?? panel.parentElement;
     if (!anchor) return;
     const m = 8;
