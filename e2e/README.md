@@ -301,3 +301,7 @@ working directory). If none resolves it throws and names `make stack-seed`
 visibility scenarios; default `https://mastodon.hugmesh.net`), and
 `E2E_<USERNAME>_ACCT` (a persona's `acct` handle when it is not the plain
 username).
+
+## Seeded sessions against a live gateway
+
+On a live stack, set `E2E_SEED_REAL_SESSION=1`. Each `has a seeded session` step then also signs the persona in through the gateway's `POST /bff/login`, so the page carries a real `bff_` session cookie and can load the remotes the gateway serves only to a signed-in request (hugmesh-generator#618). It uses the same password variables as a full login. Leave it unset for the offline runs, which need no BFF.
