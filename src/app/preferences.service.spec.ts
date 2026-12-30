@@ -557,10 +557,12 @@ describe('PreferencesService', () => {
       await flush();
       const putCall = fetchSpy.calls.all().find((c) => String(c.args[0]).includes('/bff/admin/mastodon/appearance-default'));
       expect(putCall).toBeDefined();
-      const sent = JSON.parse((putCall!.args[1] as RequestInit).body as string) as { prefs: AppearancePreferences };
+      const sent = JSON.parse((putCall!.args[1] as RequestInit).body as string) as { prefs: Partial<AppearancePreferences> };
       expect(sent.prefs.accent).toBe('sky');
-      expect(sent.prefs.chatAccentMine).withContext('personal-only group stripped from the org default').toBe('');
-      expect(sent.prefs.vnDialogSkin).toBe('classic');
+      // The personal-only chat group is left out of the wire body entirely:
+      // admin-bff refuses any field outside its ten (hugmesh-generator#1582).
+      expect('chatAccentMine' in sent.prefs).withContext('personal-only group not sent to the org default').toBeFalse();
+      expect('vnDialogSkin' in sent.prefs).toBeFalse();
     });
 
     it('setOrgDefault() surfaces a sync failure on syncError without reverting the local + cached apply', async () => {
