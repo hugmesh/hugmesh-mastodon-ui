@@ -324,7 +324,7 @@ describe('PreferencesService', () => {
   });
 
   // ── BFF sync (wired: user-bff-api /bff/user/preferences + admin-bff-api
-  //    /bff/mastodon/appearance-default) ─────────────────────────────────────
+  //    /bff/user/appearance/defaults/mastodon) ─────────────────────────────────────
   describe('BFF sync', () => {
     /** Flush the microtask chain a fetch-based async constructor method runs
      *  through (no real timers involved, so a single macrotask tick drains it). */
@@ -388,7 +388,7 @@ describe('PreferencesService', () => {
     it('adopts the admin-bff org default ahead of the shipped asset for a non-customised caller', async () => {
       routedFetch({
         '/bff/user/preferences': {},
-        '/bff/mastodon/appearance-default': { theme: 'pastel-sky', layout: 'multi' },
+        '/bff/user/appearance/defaults/mastodon': { theme: 'pastel-sky', layout: 'multi' },
       });
       const svc = createFresh();
       await flush();
@@ -404,7 +404,7 @@ describe('PreferencesService', () => {
       localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify({ ...BUILTIN_DEFAULT, theme: 'mono' }));
       routedFetch({
         '/bff/user/preferences': {},
-        '/bff/mastodon/appearance-default': { theme: 'pastel-sky' },
+        '/bff/user/appearance/defaults/mastodon': { theme: 'pastel-sky' },
       });
       const svc = createFresh();
       await flush();
@@ -412,14 +412,14 @@ describe('PreferencesService', () => {
     });
 
     it('an empty admin-bff org default (none configured yet) does not clobber the built-in default', async () => {
-      routedFetch({ '/bff/user/preferences': {}, '/bff/mastodon/appearance-default': {} });
+      routedFetch({ '/bff/user/preferences': {}, '/bff/user/appearance/defaults/mastodon': {} });
       const svc = createFresh();
       await flush();
       expect(svc.snapshot().theme).toBe(BUILTIN_DEFAULT.theme);
     });
 
     it('set() PUTs the changed field to /bff/user/preferences with the durable key shape', async () => {
-      const fetchSpy = routedFetch({ '/bff/user/preferences': {}, '/bff/mastodon/appearance-default': {} });
+      const fetchSpy = routedFetch({ '/bff/user/preferences': {}, '/bff/user/appearance/defaults/mastodon': {} });
       const svc = createFresh();
       await flush();
       fetchSpy.calls.reset();
@@ -450,7 +450,7 @@ describe('PreferencesService', () => {
     });
 
     it('setOrgDefault() PUTs { prefs } to /bff/admin/mastodon/appearance-default', async () => {
-      const fetchSpy = routedFetch({ '/bff/user/preferences': {}, '/bff/mastodon/appearance-default': {} });
+      const fetchSpy = routedFetch({ '/bff/user/preferences': {}, '/bff/user/appearance/defaults/mastodon': {} });
       const svc = createFresh();
       await flush();
       fetchSpy.calls.reset();
@@ -523,7 +523,7 @@ describe('PreferencesService', () => {
     });
 
     it('set() PUTs a chat field under its namespaced mastodon.appearance.chat.* key', async () => {
-      const fetchSpy = routedFetch({ '/bff/user/preferences': {}, '/bff/mastodon/appearance-default': {} });
+      const fetchSpy = routedFetch({ '/bff/user/preferences': {}, '/bff/user/appearance/defaults/mastodon': {} });
       const svc = createFresh();
       await flush();
       fetchSpy.calls.reset();
@@ -538,7 +538,7 @@ describe('PreferencesService', () => {
     });
 
     it('an invalid accent never fires a PUT (rejected before the sync leg)', async () => {
-      const fetchSpy = routedFetch({ '/bff/user/preferences': {}, '/bff/mastodon/appearance-default': {} });
+      const fetchSpy = routedFetch({ '/bff/user/preferences': {}, '/bff/user/appearance/defaults/mastodon': {} });
       const svc = createFresh();
       await flush();
       fetchSpy.calls.reset();
@@ -549,7 +549,7 @@ describe('PreferencesService', () => {
     });
 
     it('setOrgDefault() PUTs a chat-stripped prefs blob to the admin endpoint', async () => {
-      const fetchSpy = routedFetch({ '/bff/user/preferences': {}, '/bff/mastodon/appearance-default': {} });
+      const fetchSpy = routedFetch({ '/bff/user/preferences': {}, '/bff/user/appearance/defaults/mastodon': {} });
       const svc = createFresh();
       await flush();
       fetchSpy.calls.reset();

@@ -220,7 +220,7 @@ export function durableKeyFor(field: keyof AppearancePreferences): string {
 /* ──────────────────────────────────────────────────────────────────────────
  * DEFAULTS SYNC — WIRED. Backed by hugmesh-admin-bff-api's durable
  * MastodonAppearanceDefaultService (domain-scoped; ADMIN-write-gated):
- *   - on load: GET /bff/mastodon/appearance-default → if the brand has a
+ *   - on load: GET /bff/user/appearance/defaults/mastodon → if the brand has a
  *     configured default AND the caller has not customised, adopt it —
  *     ahead of the shipped {@link ORG_DEFAULT_ASSET} baseline (the asset
  *     stays the offline/no-admin-default-yet fallback).
@@ -231,7 +231,10 @@ export function durableKeyFor(field: keyof AppearancePreferences): string {
  *     admin knows the "for everyone" save did not actually reach the backend.
  * ────────────────────────────────────────────────────────────────────────── */
 export const DEFAULTS_SYNC_HOOK = 'PUT /bff/admin/mastodon/appearance-default { prefs } — admin-bff';
-const ORG_DEFAULT_READ_PATH = '/bff/mastodon/appearance-default';
+/** Read through user-bff: admin-bff's own member read (/bff/mastodon/appearance-default)
+ *  has no front-gateway route, so members were refused it and never got the admin's
+ *  default (hugmesh-generator#1582). user-bff's /bff/user/** is routed for every member. */
+const ORG_DEFAULT_READ_PATH = '/bff/user/appearance/defaults/mastodon';
 const ORG_DEFAULT_WRITE_PATH = '/bff/admin/mastodon/appearance-default';
 export const ORG_DEFAULT_LOCAL_KEY = 'hug.mastodon.prefs.orgdefault.v1';
 
@@ -396,7 +399,7 @@ export class PreferencesService {
     }
   }
 
-  /** GET /bff/mastodon/appearance-default; if the brand has a configured
+  /** GET /bff/user/appearance/defaults/mastodon; if the brand has a configured
    *  default AND the caller has not customised, adopt it (ahead of the shipped
    *  asset) and cache it locally so an offline reload still reflects it. Returns
    *  {@code true} iff a default was applied (so the caller can skip the asset
