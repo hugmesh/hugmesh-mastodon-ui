@@ -189,6 +189,14 @@ const APPEARANCE_FIELDS: (keyof AppearancePreferences)[] = [
 ];
 const BOOLEAN_FIELDS: ReadonlySet<keyof AppearancePreferences> = new Set(['highContrast', 'reducedMotion']);
 
+/** The fields the admin default carries: every field outside the personal-only
+ *  chat group. MUST mirror MastodonAppearanceDefaultService.KNOWN_KEYS in
+ *  hugmesh-admin-bff-api, which refuses any other field with a 400 — sending the
+ *  chat group there made every "for everyone" save fail (hugmesh-generator#1582). */
+export const ORG_DEFAULT_FIELDS: readonly (keyof AppearancePreferences)[] = APPEARANCE_FIELDS.filter(
+  (f) => !CHAT_FIELDS.includes(f),
+);
+
 /** Durable-key suffix overrides: the chat group persists under the namespaced
  *  `mastodon.appearance.chat.*` keys (the BFF contract for this group) rather
  *  than the flat `mastodon.appearance.<field>` shape the original fields use. */
@@ -254,6 +262,13 @@ export const BUILTIN_DEFAULT: AppearancePreferences = {
   chatVnScene: 'vn_scene_bedroom',
   chatVnProps: '',
 };
+
+/** The admin-default wire body: only {@link ORG_DEFAULT_FIELDS}. */
+export function orgDefaultBody(prefs: AppearancePreferences): Partial<AppearancePreferences> {
+  const out: Partial<AppearancePreferences> = {};
+  for (const f of ORG_DEFAULT_FIELDS) (out as Record<string, unknown>)[f] = prefs[f];
+  return out;
+}
 
 const TEXT_SIZE_REM: Record<TextSize, string> = {
   sm: '0.9375rem',
@@ -588,7 +603,7 @@ export class PreferencesService {
       method: 'PUT',
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prefs: next }),
+      body: JSON.stringify({ prefs: orgDefaultBody(next) }),
     })
       .then((res) => {
         if (!res.ok) throw new Error(`org default save failed (${res.status})`);

@@ -460,7 +460,19 @@ describe('PreferencesService', () => {
       const putCall = fetchSpy.calls.all().find((c) => String(c.args[0]).includes('/bff/admin/mastodon/appearance-default'));
       expect(putCall).withContext('a PUT to the admin-bff endpoint was fired').toBeDefined();
       expect((putCall!.args[1] as RequestInit).method).toBe('PUT');
-      expect(JSON.parse((putCall!.args[1] as RequestInit).body as string)).toEqual({ prefs: next });
+      const sent = JSON.parse((putCall!.args[1] as RequestInit).body as string) as { prefs: Record<string, unknown> };
+      // Only the ten fields admin-bff knows: the chat group is personal-only and
+      // admin-bff refuses unknown fields with a 400 (hugmesh-generator#1582).
+      expect(sent).toEqual({
+        prefs: {
+          theme: next.theme, accent: 'sky', appearance: next.appearance, layout: next.layout,
+          density: next.density, mediaCorners: next.mediaCorners, font: next.font,
+          textSize: next.textSize, highContrast: next.highContrast, reducedMotion: next.reducedMotion,
+        },
+      });
+      expect(Object.keys(sent.prefs).some((k) => k.startsWith('chat') || k.startsWith('vn')))
+        .withContext('no chat field reaches the admin default')
+        .toBeFalse();
     });
 
     // ── chat theme group over the same wire ─────────────────────────────────
